@@ -1,0 +1,809 @@
+{
+ "title": "مجموعه فرمول‌های فیزیک پایه دهم، یازدهم و دوازدهم رشته ریاضی",
+ "language": "fa",
+ "format_version": "1.0",
+ "source_note": "پایه‌ها مطابق نام و ترتیب فایل‌های ارسالی اصلاح شدند: فایل اول دهم، فایل دوم یازدهم و فایل سوم دوازدهم است. ترتیب فرمول‌ها در هر فایل حفظ شده است.",
+ "grades": [
+  {
+   "grade": 10,
+   "field": "ریاضی",
+   "formulas": [
+    {
+     "order": 1,
+     "title": "چگالی",
+     "formula": "ρ = m/v"
+    },
+    {
+     "order": 2,
+     "title": "حجم واقعی",
+     "formula": "v = m/ρ"
+    },
+    {
+     "order": 3,
+     "title": "چگالی مخلوط",
+     "formula": "ρ = (m₁ + m₂)/(v₁ + v₂)"
+    },
+    {
+     "order": 4,
+     "title": "جرم",
+     "formula": "m = ρv"
+    },
+    {
+     "order": 5,
+     "title": "فشار",
+     "formula": "P = F/A"
+    },
+    {
+     "order": 6,
+     "title": "فشار در مایعات",
+     "formula": "P = ρgh"
+    },
+    {
+     "order": 7,
+     "title": "فشار در عمق پایین",
+     "formula": "P₂ = P₁ + ρgh"
+    },
+    {
+     "order": 8,
+     "title": "فشار کل",
+     "formula": "P = P₀ + ρgh"
+    },
+    {
+     "order": 9,
+     "title": "اختلاف فشار",
+     "formula": "ΔP = P₂ - P₁ = ρgh"
+    },
+    {
+     "order": 10,
+     "title": "یک بار (bar)",
+     "formula": "1 bar = 10⁵ Pa"
+    },
+    {
+     "order": 11,
+     "title": "فشار پیمانه‌ای",
+     "formula": "P_g = P_real - P₀"
+    },
+    {
+     "order": 12,
+     "title": "فشار واقعی",
+     "formula": "P_real = P₀ + P_g"
+    },
+    {
+     "order": 13,
+     "title": "وزن ظاهری",
+     "formula": "W_apparent = W_real - F_b"
+    },
+    {
+     "order": 14,
+     "title": "آهنگ شارش حجم",
+     "formula": "Av = AL/Δt = حجم شاره/زمان"
+    },
+    {
+     "order": 15,
+     "title": "معادله پیوستگی",
+     "formula": "A₁v₁ = A₂v₂"
+    },
+    {
+     "order": 16,
+     "title": "انرژی جنبشی",
+     "formula": "K = (1/2)mv²"
+    },
+    {
+     "order": 17,
+     "title": "برابری تغییر دما",
+     "formula": "ΔT = Δθ"
+    },
+    {
+     "order": 18,
+     "title": "اختلاف دما",
+     "formula": "Δθ = θ₂ - θ₁"
+    },
+    {
+     "order": 19,
+     "title": "تغییر طول",
+     "formula": "ΔL = αL₁ΔT"
+    },
+    {
+     "order": 20,
+     "title": "تغییر مساحت",
+     "formula": "ΔA = 2αA₁ΔT"
+    },
+    {
+     "order": 21,
+     "title": "تغییر حجم",
+     "formula": "ΔV = βV₁ΔT"
+    },
+    {
+     "order": 22,
+     "title": "ضریب انبساط حجمی",
+     "formula": "β_solid = 3α"
+    },
+    {
+     "order": 23,
+     "title": "گرما",
+     "formula": "Q = CΔT"
+    },
+    {
+     "order": 24,
+     "title": "گرما",
+     "formula": "Q = mcΔT"
+    },
+    {
+     "order": 25,
+     "title": "گرمای ویژه",
+     "formula": "c = C/m"
+    },
+    {
+     "order": 26,
+     "title": "دمای تعادل",
+     "formula": "Q₁ + Q₂ + Q₃ + ... = 0"
+    },
+    {
+     "order": 27,
+     "title": "توان گرمایی",
+     "formula": "P = Q/Δt"
+    },
+    {
+     "order": 28,
+     "title": "گرمای نهان ذوب",
+     "formula": "L_F = Q/m"
+    },
+    {
+     "order": 29,
+     "title": "گرمای ذوب (انجماد)",
+     "formula": "Q_F = +mL_F"
+    },
+    {
+     "order": 30,
+     "title": "گرمای ذوب (ذوب)",
+     "formula": "Q_F = -mL_F"
+    },
+    {
+     "order": 31,
+     "title": "گرمای نهان تبخیر",
+     "formula": "L_V = Q/m"
+    },
+    {
+     "order": 32,
+     "title": "گرمای تبخیر (جوش)",
+     "formula": "Q = L_V m"
+    },
+    {
+     "order": 33,
+     "title": "گرمای تبخیر (میعان)",
+     "formula": "Q = -mL_V"
+    },
+    {
+     "order": 34,
+     "title": "بازده بر حسب درصد",
+     "formula": "η = (انرژی خروجی/انرژی ورودی) × 100"
+    },
+    {
+     "order": 35,
+     "title": "کلوین",
+     "formula": "T = θ + 273.15"
+    },
+    {
+     "order": 36,
+     "title": "فارنهایت",
+     "formula": "F = (9/5)θ + 32"
+    },
+    {
+     "order": 37,
+     "title": "نیرو",
+     "formula": "F = PA"
+    },
+    {
+     "order": 38,
+     "title": "تغییر انرژی درونی (گرما گرفته)",
+     "formula": "ΔU = +Q + W"
+    },
+    {
+     "order": 39,
+     "title": "تغییر انرژی درونی (گرما از دست داده)",
+     "formula": "ΔU = -Q + W"
+    },
+    {
+     "order": 40,
+     "title": "کار در فرآیند هم‌فشار",
+     "formula": "W = -pΔV"
+    },
+    {
+     "order": 41,
+     "title": "هم‌فشار: انبساط و تراکم",
+     "formula": "W: انبساط منفی؛ تراکم مثبت"
+    },
+    {
+     "order": 42,
+     "title": "تغییر انرژی درونی در فرآیند هم‌دما",
+     "formula": "Q + W = 0"
+    },
+    {
+     "order": 43,
+     "title": "کار در فرآیند هم‌دما",
+     "formula": "W = -Q"
+    },
+    {
+     "order": 44,
+     "title": "تغییر انرژی درونی در فرآیند بی‌دررو",
+     "formula": "ΔU = 0 + W"
+    },
+    {
+     "order": 45,
+     "title": "کار در فرآیند بی‌دررو",
+     "formula": "W = ΔU"
+    },
+    {
+     "order": 46,
+     "title": "چرخه ترمودینامیکی",
+     "formula": "Q = -W"
+    },
+    {
+     "order": 47,
+     "title": "گرمای گرفته‌شده از منبع بالاتر",
+     "formula": "Q_H = |W| + |Q_L|"
+    },
+    {
+     "order": 48,
+     "title": "بازده ماشین گرمایی",
+     "formula": "η = |W|/Q_H"
+    },
+    {
+     "order": 49,
+     "title": "قانون اول ترمودینامیک به بیان ماشین گرمایی",
+     "formula": "Q_H = Q_L + W"
+    },
+    {
+     "order": 50,
+     "title": "قانون اول ترمودینامیک به بیان یخچالی",
+     "formula": "Q_L + W = Q_H"
+    },
+    {
+     "order": 51,
+     "title": "گاز در فشار ثابت",
+     "formula": "V/T = ثابت"
+    },
+    {
+     "order": 52,
+     "title": "گاز در حجم ثابت",
+     "formula": "P/T = ثابت"
+    },
+    {
+     "order": 53,
+     "title": "گاز در دمای ثابت",
+     "formula": "PV = ثابت"
+    },
+    {
+     "order": 54,
+     "title": "گاز در دما و فشار ثابت",
+     "formula": "V/n = ثابت"
+    },
+    {
+     "order": 55,
+     "title": "قانون گازهای آرمانی",
+     "formula": "PV/(nT) = R"
+    },
+    {
+     "order": 56,
+     "title": "معادله حالت گازها",
+     "formula": "PV = nRT"
+    },
+    {
+     "order": 57,
+     "title": "مقدار ثابت جهانی گازها",
+     "formula": "R = 8.314"
+    },
+    {
+     "order": 58,
+     "title": "قانون کلی گازها",
+     "formula": "P₁V₁/(n₁T₁) = P₂V₂/(n₂T₂)"
+    }
+   ],
+   "notes": [
+    "در فایل دوازدهم، رابطه فشار در جدول تصویری به صورت P = F/A خوانده شده است.",
+    "رابطه آهنگ شارش حجم در منبع به شکل Av = AL/Δt نمایش داده شده؛ در JSON عبارت حجمی آن نیز برای خوانایی حفظ شده است.",
+    "نمادهای فشار پیمانه‌ای و فشار واقعی در متن فایل کمی به‌هم‌ریخته‌اند؛ در این نسخه با نام‌های P_g و P_real تفکیک شده‌اند."
+   ]
+  },
+  {
+   "grade": 11,
+   "field": "ریاضی",
+   "formulas": [
+    {
+     "order": 1,
+     "title": "بار الکتریکی ایجادشده در جسم",
+     "formula": "q = ±ne ; n = 0,1,2,..."
+    },
+    {
+     "order": 2,
+     "title": "قانون کولن",
+     "formula": "F = k(q₁q₂/r²)"
+    },
+    {
+     "order": 3,
+     "title": "برهم‌نهی نیروهای الکترواستاتیکی",
+     "formula": "F = F₁ + F₂ + F₃ + ... + Fₙ"
+    },
+    {
+     "order": 4,
+     "title": "میدان الکتریکی",
+     "formula": "E = F/q₀"
+    },
+    {
+     "order": 5,
+     "title": "میدان الکتریکی حاصل از ذره باردار",
+     "formula": "E = kq/r²"
+    },
+    {
+     "order": 6,
+     "title": "نیروی وارد بر بار الکتریکی در میدان الکتریکی",
+     "formula": "F = qE"
+    },
+    {
+     "order": 7,
+     "title": "برهم‌نهی میدان الکتریکی",
+     "formula": "E = E₁ + E₂ + E₃ + ... + Eₙ"
+    },
+    {
+     "order": 8,
+     "title": "تغییر انرژی پتانسیل الکتریکی بار ذره‌ای",
+     "formula": "ΔU_E = -W_E = -qEd cosθ"
+    },
+    {
+     "order": 9,
+     "title": "پتانسیل الکتریکی",
+     "formula": "ΔV = V₂ - V₁ = Ed"
+    },
+    {
+     "order": 10,
+     "title": "اختلاف پتانسیل الکتریکی",
+     "formula": "ΔV = ΔU/q"
+    },
+    {
+     "order": 11,
+     "title": "تغییر انرژی جنبشی بار q",
+     "formula": "ΔK = W_external + W_E = W_external - qΔV"
+    },
+    {
+     "order": 12,
+     "title": "چگالی سطحی بار الکتریکی رسانا",
+     "formula": "σ = Q/A"
+    },
+    {
+     "order": 13,
+     "title": "ظرفیت خازن",
+     "formula": "C = Q/V"
+    },
+    {
+     "order": 14,
+     "title": "خازن با دی‌الکتریک",
+     "formula": "C = kC₀"
+    },
+    {
+     "order": 15,
+     "title": "انرژی خازن",
+     "formula": "U = (1/2)QV = (1/2)CV² = Q²/(2C)"
+    },
+    {
+     "order": 16,
+     "title": "جریان الکتریکی متوسط",
+     "formula": "I = Δq/Δt"
+    },
+    {
+     "order": 17,
+     "title": "جریان مستقیم",
+     "formula": "q = It"
+    },
+    {
+     "order": 18,
+     "title": "مقاومت الکتریکی",
+     "formula": "R = V/I = ρL/A"
+    },
+    {
+     "order": 19,
+     "title": "رابطه مقاومت ویژه و دما",
+     "formula": "ρ = ρ₀[1 + α(T - T₀)]"
+    },
+    {
+     "order": 20,
+     "title": "توان الکتریکی",
+     "formula": "P = IΔV"
+    },
+    {
+     "order": 21,
+     "title": "توان الکتریکی مصرفی",
+     "formula": "P = V²/R = RI²"
+    },
+    {
+     "order": 22,
+     "title": "مقاومت سری",
+     "formula": "R_eq = R₁ + R₂ + R₃ + ... + Rₙ"
+    },
+    {
+     "order": 23,
+     "title": "مقاومت موازی",
+     "formula": "1/R_eq = 1/R₁ + 1/R₂ + ... + 1/Rₙ"
+    },
+    {
+     "order": 24,
+     "title": "نیروی وارد بر بار الکتریکی در میدان مغناطیسی",
+     "formula": "F = qvB sinθ"
+    },
+    {
+     "order": 25,
+     "title": "نیروی وارد بر سیم راست حامل جریان در میدان مغناطیسی",
+     "formula": "F = IlB sinθ"
+    },
+    {
+     "order": 26,
+     "title": "میدان مغناطیسی داخل سیملوله",
+     "formula": "B = μ₀NI/(2R)"
+    },
+    {
+     "order": 27,
+     "title": "شار مغناطیسی",
+     "formula": "Φ = BA cosθ"
+    },
+    {
+     "order": 28,
+     "title": "قانون فاراده و جریان القایی",
+     "formula": "ε = -N(ΔΦ/Δt)"
+    },
+    {
+     "order": 29,
+     "title": "ضریب القاوری سیملوله",
+     "formula": "L = μ₀AN²/l"
+    },
+    {
+     "order": 30,
+     "title": "انرژی ذخیره‌شده در القاگر",
+     "formula": "U = (1/2)LI²"
+    },
+    {
+     "order": 31,
+     "title": "شار و نیروی محرکه القایی در پیچه",
+     "formula": "Φ = BA cos((2π/T)t)"
+    },
+    {
+     "order": 32,
+     "title": "جریان القایی در پیچه",
+     "formula": "I = I_m sin((2π/T)t)"
+    },
+    {
+     "order": 33,
+     "title": "رابطه مبدل آرمانی",
+     "formula": "V₂/V₁ = N₂/N₁"
+    }
+   ],
+   "notes": [
+    "در فایل ارسالی، عنوان فهرست یازدهم است؛ ترتیب فرمول‌ها از صفحه اول تا دوم حفظ شده است.",
+    "فرمول‌های میدان مغناطیسی سیملوله و چگالی سطحی بار مطابق نمادهای قابل‌خواندن تصویر بازنویسی شده‌اند."
+   ]
+  },
+  {
+   "grade": 12,
+   "field": "ریاضی",
+   "formulas": [
+    {
+     "order": 1,
+     "chapter": "یک",
+     "title": "سرعت متوسط",
+     "formula": "v = Δx / Δt"
+    },
+    {
+     "order": 2,
+     "chapter": "یک",
+     "title": "شتاب متوسط",
+     "formula": "a = Δv / Δt"
+    },
+    {
+     "order": 3,
+     "chapter": "یک",
+     "title": "معادله مکان حرکت یکنواخت",
+     "formula": "x = vt + x₀"
+    },
+    {
+     "order": 4,
+     "chapter": "یک",
+     "title": "معادله مکان حرکت شتابدار",
+     "formula": "x = (1/2)at² + v₀t + x₀"
+    },
+    {
+     "order": 5,
+     "chapter": "یک",
+     "title": "معادله سرعت حرکت شتابدار",
+     "formula": "v = at + v₀"
+    },
+    {
+     "order": 6,
+     "chapter": "یک",
+     "title": "معادله مستقل از زمان",
+     "formula": "v² - v₀² = 2aΔx"
+    },
+    {
+     "order": 7,
+     "chapter": "یک",
+     "title": "معادله مستقل از شتاب",
+     "formula": "((v₁ + v₂)/2) Δt = Δx"
+    },
+    {
+     "order": 8,
+     "chapter": "یک",
+     "title": "معادله مکان سقوط آزاد",
+     "formula": "y = -(1/2)gt² + y₀"
+    },
+    {
+     "order": 9,
+     "chapter": "یک",
+     "title": "معادله سرعت سقوط آزاد",
+     "formula": "v = -gt"
+    },
+    {
+     "order": 10,
+     "chapter": "دو",
+     "title": "قانون دوم نیوتون",
+     "formula": "F_T = ma"
+    },
+    {
+     "order": 11,
+     "chapter": "دو",
+     "title": "قانون سوم نیوتون",
+     "formula": "F₁₂ = -F₂₁"
+    },
+    {
+     "order": 12,
+     "chapter": "دو",
+     "title": "نیروی وزن",
+     "formula": "W = mg"
+    },
+    {
+     "order": 13,
+     "chapter": "دو",
+     "title": "نیروی اصطکاک ایستایی",
+     "formula": "f_s,max = μ_s × F_N"
+    },
+    {
+     "order": 14,
+     "chapter": "دو",
+     "title": "نیروی اصطکاک جنبشی",
+     "formula": "f_k = μ_k × F_N"
+    },
+    {
+     "order": 15,
+     "chapter": "دو",
+     "title": "نیروی کشسانی فنر",
+     "formula": "F = kx"
+    },
+    {
+     "order": 16,
+     "chapter": "دو",
+     "title": "تکانه",
+     "formula": "p = mv"
+    },
+    {
+     "order": 17,
+     "chapter": "دو",
+     "title": "نیروی متوسط",
+     "formula": "F_net = Δp / Δt"
+    },
+    {
+     "order": 18,
+     "chapter": "دو",
+     "title": "رابطه تکانه و انرژی جنبشی",
+     "formula": "K = p² / (2m)"
+    },
+    {
+     "order": 19,
+     "chapter": "دو",
+     "title": "دوره حرکت دایره‌ای",
+     "formula": "T = 2πr / v"
+    },
+    {
+     "order": 20,
+     "chapter": "دو",
+     "title": "شتاب مرکزگرا",
+     "formula": "a = v² / r"
+    },
+    {
+     "order": 21,
+     "chapter": "دو",
+     "title": "نیروی مرکزگرا",
+     "formula": "F = mv² / r"
+    },
+    {
+     "order": 22,
+     "chapter": "دو",
+     "title": "نیروی گرانشی",
+     "formula": "F = Gm₁m₂ / r²"
+    },
+    {
+     "order": 23,
+     "chapter": "دو",
+     "title": "شتاب گرانشی",
+     "formula": "g = GM_E / R_E²"
+    },
+    {
+     "order": 24,
+     "chapter": "سه",
+     "title": "بسامد زاویه‌ای",
+     "formula": "ω = 2πf = 2π / T"
+    },
+    {
+     "order": 25,
+     "chapter": "سه",
+     "title": "معادله مکان نوسانگر",
+     "formula": "x = A cos(ωt)"
+    },
+    {
+     "order": 26,
+     "chapter": "سه",
+     "title": "انرژی مکانیکی نوسانگر",
+     "formula": "E = (1/2)mA²ω²"
+    },
+    {
+     "order": 27,
+     "chapter": "سه",
+     "title": "انرژی مکانیکی نوسانگر",
+     "formula": "E = 2π²f²A²m"
+    },
+    {
+     "order": 28,
+     "chapter": "سه",
+     "title": "انرژی مکانیکی نوسانگر (فنر)",
+     "formula": "E = (1/2)kA²"
+    },
+    {
+     "order": 29,
+     "chapter": "سه",
+     "title": "دوره تناوب وزنه - فنر",
+     "formula": "T = 2π√(m/k)"
+    },
+    {
+     "order": 30,
+     "chapter": "سه",
+     "title": "بسامد زاویه‌ای وزنه - فنر",
+     "formula": "ω = √(k/m)"
+    },
+    {
+     "order": 31,
+     "chapter": "سه",
+     "title": "دوره تناوب آونگ",
+     "formula": "T = 2π√(L/g)"
+    },
+    {
+     "order": 32,
+     "chapter": "سه",
+     "title": "بسامد زاویه‌ای آونگ",
+     "formula": "ω = √(g/L)"
+    },
+    {
+     "order": 33,
+     "chapter": "سه",
+     "title": "بیشینه تندی نوسانگر",
+     "formula": "v_max = Aω"
+    },
+    {
+     "order": 34,
+     "chapter": "سه",
+     "title": "تندی انتشار موج",
+     "formula": "v = λf"
+    },
+    {
+     "order": 35,
+     "chapter": "سه",
+     "title": "تندی انتشار موج عرضی در طناب",
+     "formula": "v = √(F/μ)"
+    },
+    {
+     "order": 36,
+     "chapter": "سه",
+     "title": "شدت صوت",
+     "formula": "I = P/A"
+    },
+    {
+     "order": 37,
+     "chapter": "سه",
+     "title": "تراز شدت صوت",
+     "formula": "β = 10 log(I/I₀)"
+    },
+    {
+     "order": 38,
+     "chapter": "سه",
+     "title": "اختلاف تراز شدت صوت",
+     "formula": "Δβ = 10 log(I₂/I₁)"
+    },
+    {
+     "order": 39,
+     "chapter": "چهار",
+     "title": "قانون بازتاب عمومی",
+     "formula": "θ₁ = θ₂"
+    },
+    {
+     "order": 40,
+     "chapter": "چهار",
+     "title": "قانون شکست عمومی",
+     "formula": "sin(θ₂) / sin(θ₁) = v₂ / v₁"
+    },
+    {
+     "order": 41,
+     "chapter": "چهار",
+     "title": "قانون شکست اسنل",
+     "formula": "n₁ sin(θ₁) = n₂ sin(θ₂)"
+    },
+    {
+     "order": 42,
+     "chapter": "چهار",
+     "title": "ضریب شکست",
+     "formula": "n = c/v"
+    },
+    {
+     "order": 43,
+     "chapter": "چهار",
+     "title": "طول موج‌های تشدید تار",
+     "formula": "λ_n = 2L/n"
+    },
+    {
+     "order": 44,
+     "chapter": "چهار",
+     "title": "بسامدهای تشدید تار",
+     "formula": "f_n = nv/(2L)"
+    },
+    {
+     "order": 45,
+     "chapter": "پنج",
+     "title": "انرژی فوتون",
+     "formula": "E = hf"
+    },
+    {
+     "order": 46,
+     "chapter": "پنج",
+     "title": "معادله فوتوالکتریک",
+     "formula": "hf = W₀ + K"
+    },
+    {
+     "order": 47,
+     "chapter": "پنج",
+     "title": "بسامد آستانه یا قطع",
+     "formula": "f₀ = W₀/h"
+    },
+    {
+     "order": 48,
+     "chapter": "پنج",
+     "title": "معادله ریدبرگ",
+     "formula": "1/λ = R_H(1/n₁² - 1/n₂²)"
+    },
+    {
+     "order": 49,
+     "chapter": "پنج",
+     "title": "شعاع لایه‌های اتم هیدروژن",
+     "formula": "r_n = a₀ n²"
+    },
+    {
+     "order": 50,
+     "chapter": "پنج",
+     "title": "انرژی لایه‌های اتم هیدروژن",
+     "formula": "E_n = -13.6/n²"
+    },
+    {
+     "order": 51,
+     "chapter": "پنج",
+     "title": "انرژی فوتون گسیلی از اتم",
+     "formula": "hf = E_U - E_L"
+    },
+    {
+     "order": 52,
+     "chapter": "شش",
+     "title": "معادله نیمه‌عمر",
+     "formula": "N = N₀ / 2ⁿ"
+    },
+    {
+     "order": 53,
+     "chapter": "شش",
+     "title": "نکته در معادله نیمه‌عمر",
+     "formula": "n = t/T"
+    }
+   ],
+   "notes": []
+  }
+ ]
+}
