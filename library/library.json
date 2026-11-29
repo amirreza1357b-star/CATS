@@ -18,14 +18,6 @@
       ]
     },
     {
-      "id": "farahani",
-      "name": "پارسا فراهانی",
-      "photo": "teachers/farahani.jpg",
-      "subjects": [
-        "chemistry"
-      ]
-    },
-    {
       "id": "mosalaei",
       "name": "امید مصلایی",
       "photo": "teachers/mosalaei.jpg",
@@ -74,30 +66,6 @@
       ]
     },
     {
-      "id": "tahernezhad",
-      "name": "غلامرضا طاهرنژاد",
-      "photo": "teachers/tahernezhad.jpg",
-      "subjects": [
-        "chemistry"
-      ]
-    },
-    {
-      "id": "hakkakzadeh",
-      "name": "ولی حکاک‌زاده",
-      "photo": "teachers/hakkakzadeh.jpg",
-      "subjects": [
-        "chemistry"
-      ]
-    },
-    {
-      "id": "baghestani",
-      "name": "مهدی باغستانی",
-      "photo": "teachers/baghestani.jpg",
-      "subjects": [
-        "physics"
-      ]
-    },
-    {
       "id": "emadi",
       "name": "رسول عمادی",
       "photo": "teachers/emadi.jpg",
@@ -111,15 +79,6 @@
       "photo": "teachers/nooroldahr.jpg",
       "subjects": [
         "hendese"
-      ]
-    },
-    {
-      "id": "sadroddini",
-      "name": "مهدی صدرالدینی",
-      "photo": "teachers/sadroddini.jpg",
-      "subjects": [
-        "stat",
-        "hesaban"
       ]
     },
     {
@@ -157,22 +116,67 @@
   ],
   "books": [
     {
+      "subject": "chemistry",
+      "title": "شیمی ۱ — پایه دهم",
+      "file": "books/shimi-1-dahom.pdf",
+      "track": "riazi",
+      "grade": 10
+    },
+    {
+      "subject": "hendese",
+      "title": "هندسه ۱ — پایه دهم",
+      "file": "books/hendese-1-dahom.pdf",
+      "track": "riazi",
+      "grade": 10
+    },
+    {
+      "subject": "physics",
+      "title": "فیزیک ۱ — پایه دهم",
+      "file": "books/fizik-1-dahom.pdf",
+      "track": "riazi",
+      "grade": 10
+    },
+    {
       "subject": "hesaban",
-      "title": "حسابان جامع کنکور — گاج (IQ)",
-      "cover": "books/gaj-hesaban-iq.jpg",
-      "file": "books/gaj-hesaban-iq.pdf"
+      "title": "ریاضی ۱ — پایه دهم",
+      "file": "books/riazi-1-dahom.pdf",
+      "track": "riazi",
+      "grade": 10
     },
     {
       "subject": "chemistry",
-      "title": "شیمی جامع کنکور جلد ۲ — گاج (IQ)",
-      "cover": "books/gaj-shimi-iq-2.jpg",
-      "file": "books/gaj-shimi-iq-2.pdf"
+      "title": "شیمی ۲ — پایه یازدهم",
+      "file": "books/shimi-2-yazdahom.pdf",
+      "track": "riazi",
+      "grade": 11
     },
     {
-      "subject": "chemistry",
-      "title": "شیمی جامع (ریاضی) — خیلی سبز",
-      "cover": "books/khayli-sabz-shimi.jpg",
-      "file": "books/khayli-sabz-shimi.pdf"
+      "subject": "physics",
+      "title": "فیزیک ۲ — پایه یازدهم",
+      "file": "books/fizik-2-yazdahom.pdf",
+      "track": "riazi",
+      "grade": 11
+    },
+    {
+      "subject": "hendese",
+      "title": "هندسه ۲ — پایه یازدهم",
+      "file": "books/hendese-2-yazdahom.pdf",
+      "track": "riazi",
+      "grade": 11
+    },
+    {
+      "subject": "stat",
+      "title": "آمار و احتمال — پایه یازدهم",
+      "file": "books/amar-ehtemal-yazdahom.pdf",
+      "track": "riazi",
+      "grade": 11
+    },
+    {
+      "subject": "hesaban",
+      "title": "حسابان ۱ — پایه یازدهم",
+      "file": "books/hesaban-1-yazdahom.pdf",
+      "track": "riazi",
+      "grade": 11
     }
   ],
   "notes": [
@@ -327,614 +331,5 @@
       "file": "notes/shojaei/jozve-jame-12-part3.pdf"
     }
   ],
-  "finals": [
-    {
-      "subject": "farsi",
-      "year": 1397,
-      "date": "1397/10/09",
-      "type": "inside",
-      "session": "دی",
-      "file": "finals/farsi/1397-dey.pdf"
-    },
-    {
-      "subject": "farsi",
-      "year": 1398,
-      "date": "1398/03/11",
-      "type": "inside",
-      "session": "خرداد",
-      "file": "finals/farsi/1398-khordad.pdf"
-    },
-    {
-      "subject": "farsi",
-      "year": 1398,
-      "date": "1398/06/07",
-      "type": "inside",
-      "session": "شهریور",
-      "file": "finals/farsi/1398-shahrivar.pdf"
-    },
-    {
-      "subject": "farsi",
-      "year": 1398,
-      "date": "1398/10/17",
-      "type": "inside",
-      "session": "دی",
-      "file": "finals/farsi/1398-dey.pdf"
-    },
-    {
-      "subject": "farsi",
-      "year": 1399,
-      "date": "1399/03/21",
-      "type": "inside",
-      "session": "خرداد",
-      "file": "finals/farsi/1399-khordad.pdf"
-    },
-    {
-      "subject": "farsi",
-      "year": 1399,
-      "date": "1399/06/05",
-      "type": "inside",
-      "session": "شهریور",
-      "file": "finals/farsi/1399-shahrivar.pdf"
-    },
-    {
-      "subject": "farsi",
-      "year": 1399,
-      "date": "1399/10/17",
-      "type": "inside",
-      "session": "دی",
-      "file": "finals/farsi/1399-dey.pdf"
-    },
-    {
-      "subject": "farsi",
-      "year": 1400,
-      "date": "1400/03/03",
-      "type": "inside",
-      "session": "خرداد",
-      "file": "finals/farsi/1400-khordad.pdf"
-    },
-    {
-      "subject": "farsi",
-      "year": 1400,
-      "date": "1400/10/15",
-      "type": "inside",
-      "session": "دی",
-      "file": "finals/farsi/1400-dey.pdf"
-    },
-    {
-      "subject": "farsi",
-      "year": 1401,
-      "date": "1401/03/23",
-      "type": "inside",
-      "session": "خرداد",
-      "file": "finals/farsi/1401-khordad.pdf"
-    },
-    {
-      "subject": "farsi",
-      "year": 1401,
-      "date": "1401/06/15",
-      "type": "inside",
-      "session": "شهریور",
-      "file": "finals/farsi/1401-shahrivar.pdf"
-    },
-    {
-      "subject": "farsi",
-      "year": 1402,
-      "date": "1402/03/04",
-      "type": "inside",
-      "session": "خرداد",
-      "file": "finals/farsi/1402-khordad.pdf"
-    },
-    {
-      "subject": "farsi",
-      "year": 1402,
-      "date": "1402/06/02",
-      "type": "both",
-      "session": "شهریور",
-      "file": "finals/farsi/1402-shahrivar.pdf"
-    },
-    {
-      "subject": "farsi",
-      "year": 1403,
-      "date": "1403/03/20",
-      "type": "both",
-      "session": "خرداد",
-      "file": "finals/farsi/1403-khordad.pdf"
-    },
-    {
-      "subject": "farsi",
-      "year": 1403,
-      "date": "1403/05/29",
-      "type": "both",
-      "session": "تابستان",
-      "file": "finals/farsi/1403-shahrivar.pdf"
-    },
-    {
-      "subject": "farsi",
-      "year": 1404,
-      "date": "1404/02/30",
-      "type": "both",
-      "session": "خرداد",
-      "file": "finals/farsi/1404-khordad.pdf"
-    },
-    {
-      "subject": "farsi",
-      "year": 1404,
-      "date": "1404/06/06",
-      "type": "both",
-      "session": "شهریور",
-      "file": "finals/farsi/1404-shahrivar.pdf"
-    },
-    {
-      "subject": "farsi",
-      "year": 1405,
-      "date": "1405/06/16",
-      "type": "both",
-      "session": "شهریور (صبح)",
-      "file": "finals/farsi/1405-shahrivar-sobh.pdf"
-    },
-    {
-      "subject": "farsi",
-      "year": 1405,
-      "date": "1405/06/16",
-      "type": "both",
-      "session": "شهریور (عصر)",
-      "file": "finals/farsi/1405-shahrivar-asr.pdf"
-    },
-    {
-      "subject": "farsi",
-      "year": 1401,
-      "month": "dey",
-      "type": "inside",
-      "session": "دی",
-      "file": "finals/farsi/1401-dey.pdf"
-    },
-    {
-      "subject": "farsi",
-      "year": 1402,
-      "month": "dey",
-      "type": "inside",
-      "session": "دی",
-      "file": "finals/farsi/1402-dey.pdf"
-    },
-    {
-      "subject": "arabi",
-      "year": 1399,
-      "date": "1399/05/23",
-      "type": "inside",
-      "session": "شهریور",
-      "file": "finals/arabi/1399-shahrivar.pdf"
-    },
-    {
-      "subject": "arabi",
-      "year": 1399,
-      "date": "1399/10/29",
-      "type": "inside",
-      "session": "دی",
-      "file": "finals/arabi/1399-dey.pdf"
-    },
-    {
-      "subject": "arabi",
-      "year": 1400,
-      "date": "1400/03/12",
-      "type": "inside",
-      "session": "خرداد",
-      "file": "finals/arabi/1400-khordad.pdf"
-    },
-    {
-      "subject": "arabi",
-      "year": 1400,
-      "date": "1400/10/22",
-      "type": "inside",
-      "session": "دی",
-      "file": "finals/arabi/1400-dey.pdf"
-    },
-    {
-      "subject": "arabi",
-      "year": 1401,
-      "date": "1401/03/19",
-      "type": "inside",
-      "session": "خرداد",
-      "file": "finals/arabi/1401-khordad.pdf"
-    },
-    {
-      "subject": "arabi",
-      "year": 1401,
-      "date": "1401/06/08",
-      "type": "inside",
-      "session": "شهریور",
-      "file": "finals/arabi/1401-shahrivar.pdf"
-    },
-    {
-      "subject": "arabi",
-      "year": 1401,
-      "date": "1401/10/12",
-      "type": "inside",
-      "session": "دی",
-      "file": "finals/arabi/1401-dey.pdf"
-    },
-    {
-      "subject": "arabi",
-      "year": 1402,
-      "date": "1402/03/23",
-      "type": "inside",
-      "session": "خرداد",
-      "file": "finals/arabi/1402-khordad.pdf"
-    },
-    {
-      "subject": "arabi",
-      "year": 1402,
-      "date": "1402/06/09",
-      "type": "both",
-      "session": "شهریور",
-      "file": "finals/arabi/1402-shahrivar.pdf"
-    },
-    {
-      "subject": "arabi",
-      "year": 1402,
-      "date": "1402/10/12",
-      "type": "both",
-      "session": "دی",
-      "file": "finals/arabi/1402-dey.pdf"
-    },
-    {
-      "subject": "arabi",
-      "year": 1403,
-      "date": "1403/03/06",
-      "type": "both",
-      "session": "خرداد",
-      "file": "finals/arabi/1403-khordad.pdf"
-    },
-    {
-      "subject": "arabi",
-      "year": 1403,
-      "date": "1403/05/20",
-      "type": "both",
-      "session": "تابستان",
-      "file": "finals/arabi/1403-tabestan.pdf"
-    },
-    {
-      "subject": "arabi",
-      "year": 1403,
-      "date": "1403/10/11",
-      "type": "inside",
-      "session": "دی",
-      "file": "finals/arabi/1403-dey.pdf"
-    },
-    {
-      "subject": "arabi",
-      "year": 1404,
-      "date": "1404/03/13",
-      "type": "both",
-      "session": "خرداد",
-      "file": "finals/arabi/1404-khordad.pdf"
-    },
-    {
-      "subject": "arabi",
-      "year": 1404,
-      "date": "1404/05/30",
-      "type": "both",
-      "session": "تابستان",
-      "file": "finals/arabi/1404-tabestan.pdf"
-    },
-    {
-      "subject": "arabi",
-      "year": 1404,
-      "date": "1404/10/07",
-      "type": "both",
-      "session": "دی",
-      "file": "finals/arabi/1404-dey.pdf"
-    },
-    {
-      "subject": "arabi",
-      "year": 1405,
-      "date": "1405/04/30",
-      "type": "both",
-      "session": "تیر و مرداد",
-      "file": "finals/arabi/1405-tir-mordad.pdf"
-    },
-    {
-      "subject": "arabi",
-      "year": 1405,
-      "date": "1405/05/15",
-      "type": "inside",
-      "session": "مرداد",
-      "file": "finals/arabi/1405-mordad.pdf"
-    },
-    {
-      "subject": "arabi",
-      "year": 1405,
-      "date": "1405/06/18",
-      "type": "both",
-      "session": "شهریور (صبح)",
-      "file": "finals/arabi/1405-shahrivar-sobh.pdf"
-    },
-    {
-      "subject": "arabi",
-      "year": 1405,
-      "date": "1405/06/18",
-      "type": "both",
-      "session": "شهریور (عصر)",
-      "file": "finals/arabi/1405-shahrivar-asr.pdf"
-    },
-    {
-      "subject": "zaban",
-      "year": 1399,
-      "date": "1399/06/13",
-      "type": "inside",
-      "session": "شهریور",
-      "file": "finals/zaban/1399-shahrivar.pdf"
-    },
-    {
-      "subject": "zaban",
-      "year": 1399,
-      "date": "1399/11/01",
-      "type": "inside",
-      "session": "دی",
-      "file": "finals/zaban/1399-dey.pdf"
-    },
-    {
-      "subject": "zaban",
-      "year": 1400,
-      "date": "1400/10/20",
-      "type": "inside",
-      "session": "دی",
-      "file": "finals/zaban/1400-dey.pdf"
-    },
-    {
-      "subject": "zaban",
-      "year": 1401,
-      "date": "1401/03/25",
-      "type": "inside",
-      "session": "خرداد",
-      "file": "finals/zaban/1401-khordad.pdf"
-    },
-    {
-      "subject": "zaban",
-      "year": 1401,
-      "date": "1401/10/24",
-      "type": "inside",
-      "session": "دی",
-      "file": "finals/zaban/1401-dey.pdf"
-    },
-    {
-      "subject": "zaban",
-      "year": 1402,
-      "date": "1402/03/09",
-      "type": "inside",
-      "session": "خرداد",
-      "file": "finals/zaban/1402-khordad.pdf"
-    },
-    {
-      "subject": "zaban",
-      "year": 1402,
-      "date": "1402/06/05",
-      "type": "both",
-      "session": "شهریور",
-      "file": "finals/zaban/1402-shahrivar.pdf"
-    },
-    {
-      "subject": "zaban",
-      "year": 1402,
-      "date": "1402/10/16",
-      "type": "both",
-      "session": "دی",
-      "file": "finals/zaban/1402-dey.pdf"
-    },
-    {
-      "subject": "zaban",
-      "year": 1403,
-      "date": "1403/03/24",
-      "type": "both",
-      "session": "خرداد",
-      "file": "finals/zaban/1403-khordad.pdf"
-    },
-    {
-      "subject": "zaban",
-      "year": 1403,
-      "date": "1403/05/25",
-      "type": "both",
-      "session": "تابستان",
-      "file": "finals/zaban/1403-tabestan.pdf"
-    },
-    {
-      "subject": "zaban",
-      "year": 1403,
-      "date": "1403/10/04",
-      "type": "inside",
-      "session": "دی",
-      "file": "finals/zaban/1403-dey.pdf"
-    },
-    {
-      "subject": "zaban",
-      "year": 1404,
-      "date": "1404/03/06",
-      "type": "both",
-      "session": "خرداد",
-      "file": "finals/zaban/1404-khordad.pdf"
-    },
-    {
-      "subject": "zaban",
-      "year": 1404,
-      "date": "1404/06/05",
-      "type": "both",
-      "session": "تابستان",
-      "file": "finals/zaban/1404-tabestan.pdf"
-    },
-    {
-      "subject": "zaban",
-      "year": 1404,
-      "date": "1404/10/03",
-      "type": "both",
-      "session": "دی",
-      "file": "finals/zaban/1404-dey.pdf"
-    },
-    {
-      "subject": "zaban",
-      "year": 1405,
-      "date": "1405/05/01",
-      "type": "both",
-      "session": "تیر و مرداد",
-      "file": "finals/zaban/1405-tir-mordad.pdf"
-    },
-    {
-      "subject": "zaban",
-      "year": 1405,
-      "date": "1405/06/22",
-      "type": "both",
-      "session": "شهریور (صبح)",
-      "file": "finals/zaban/1405-shahrivar-sobh.pdf"
-    },
-    {
-      "subject": "zaban",
-      "year": 1405,
-      "date": "1405/06/22",
-      "type": "both",
-      "session": "شهریور (عصر)",
-      "file": "finals/zaban/1405-shahrivar-asr.pdf"
-    },
-    {
-      "subject": "dini",
-      "year": 1398,
-      "date": "1398/02/31",
-      "type": "inside",
-      "session": "خرداد",
-      "file": "finals/dini/1398-khordad.pdf"
-    },
-    {
-      "subject": "dini",
-      "year": 1399,
-      "date": "1399/03/17",
-      "type": "inside",
-      "session": "خرداد",
-      "file": "finals/dini/1399-khordad.pdf"
-    },
-    {
-      "subject": "dini",
-      "year": 1400,
-      "date": "1400/02/27",
-      "type": "inside",
-      "session": "خرداد",
-      "file": "finals/dini/1400-khordad.pdf"
-    },
-    {
-      "subject": "dini",
-      "year": 1401,
-      "date": "1401/03/01",
-      "type": "inside",
-      "session": "خرداد",
-      "file": "finals/dini/1401-khordad.pdf"
-    },
-    {
-      "subject": "dini",
-      "year": 1401,
-      "date": "1401/06/03",
-      "type": "inside",
-      "session": "شهریور",
-      "file": "finals/dini/1401-shahrivar.pdf"
-    },
-    {
-      "subject": "dini",
-      "year": 1401,
-      "date": "1401/10/05",
-      "type": "inside",
-      "session": "دی",
-      "file": "finals/dini/1401-dey.pdf"
-    },
-    {
-      "subject": "dini",
-      "year": 1402,
-      "date": "1402/02/31",
-      "type": "inside",
-      "session": "خرداد",
-      "file": "finals/dini/1402-khordad.pdf"
-    },
-    {
-      "subject": "dini",
-      "year": 1402,
-      "date": "1402/05/29",
-      "type": "both",
-      "session": "شهریور",
-      "file": "finals/dini/1402-shahrivar.pdf"
-    },
-    {
-      "subject": "dini",
-      "year": 1402,
-      "date": "1402/10/03",
-      "type": "both",
-      "session": "دی",
-      "file": "finals/dini/1402-dey.pdf"
-    },
-    {
-      "subject": "dini",
-      "year": 1403,
-      "date": "1403/03/10",
-      "type": "both",
-      "session": "خرداد",
-      "file": "finals/dini/1403-khordad.pdf"
-    },
-    {
-      "subject": "dini",
-      "year": 1403,
-      "date": "1403/06/01",
-      "type": "both",
-      "session": "تابستان",
-      "file": "finals/dini/1403-tabestan.pdf"
-    },
-    {
-      "subject": "dini",
-      "year": 1403,
-      "date": "1403/10/02",
-      "type": "inside",
-      "session": "دی",
-      "file": "finals/dini/1403-dey.pdf"
-    },
-    {
-      "subject": "dini",
-      "year": 1404,
-      "date": "1404/02/28",
-      "type": "both",
-      "session": "خرداد",
-      "file": "finals/dini/1404-khordad.pdf"
-    },
-    {
-      "subject": "dini",
-      "year": 1404,
-      "date": "1404/05/28",
-      "type": "both",
-      "session": "تابستان",
-      "file": "finals/dini/1404-tabestan.pdf"
-    },
-    {
-      "subject": "dini",
-      "year": 1404,
-      "date": "1404/09/30",
-      "type": "both",
-      "session": "دی",
-      "file": "finals/dini/1404-dey.pdf"
-    },
-    {
-      "subject": "dini",
-      "year": 1405,
-      "date": "1405/04/21",
-      "type": "both",
-      "session": "تیر و مرداد",
-      "file": "finals/dini/1405-tir-mordad.pdf"
-    },
-    {
-      "subject": "dini",
-      "year": 1405,
-      "date": "1405/06/14",
-      "type": "both",
-      "session": "شهریور (صبح)",
-      "file": "finals/dini/1405-shahrivar-sobh.pdf"
-    },
-    {
-      "subject": "dini",
-      "year": 1405,
-      "date": "1405/06/14",
-      "type": "both",
-      "session": "شهریور (عصر)",
-      "file": "finals/dini/1405-shahrivar-asr.pdf"
-    }
-  ]
+  "finals": []
 }
