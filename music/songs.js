@@ -7,47 +7,47 @@ window.CATS_MUSIC={
       "songs": [
         {
           "title": "روزای روشن",
-          "file": "hayedeh/01.mp3",
+          "file": "hayedeh/hayedeh01.mp3",
           "star": true
         },
         {
           "title": "شانه‌هایت را برای گریه کردن دوست دارم",
-          "file": "hayedeh/02.mp3",
+          "file": "hayedeh/hayedeh02.mp3",
           "star": true
         },
         {
           "title": "گل سنگم",
-          "file": "hayedeh/03.mp3",
+          "file": "hayedeh/hayedeh03.mp3",
           "star": true
         },
         {
           "title": "سوغاتی",
-          "file": "hayedeh/04.mp3"
+          "file": "hayedeh/hayedeh04.mp3"
         },
         {
           "title": "آزاده",
-          "file": "hayedeh/05.mp3"
+          "file": "hayedeh/hayedeh05.mp3"
         },
         {
           "title": "وفای دل",
-          "file": "hayedeh/06.mp3"
+          "file": "hayedeh/hayedeh06.mp3"
         },
         {
           "title": "شب عشق",
-          "file": "hayedeh/07.mp3"
+          "file": "hayedeh/hayedeh07.mp3"
         },
         {
           "title": "پادشه خوبان",
-          "file": "hayedeh/08.mp3"
+          "file": "hayedeh/hayedeh08.mp3"
         },
         {
           "title": "فریاد این جدایی",
-          "file": "hayedeh/09.mp3",
+          "file": "hayedeh/hayedeh09.mp3",
           "tag": "مناسب استراحت"
         },
         {
           "title": "ساقی",
-          "file": "hayedeh/10.mp3",
+          "file": "hayedeh/hayedeh10.mp3",
           "tag": "مناسب استراحت"
         }
       ]
