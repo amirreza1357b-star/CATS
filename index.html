@@ -2554,10 +2554,60 @@ body.light-mode .app-bar-icons{background:linear-gradient(180deg,rgba(255,255,25
 #planner-modal.show .planner-modal-box { width:min(1100px,98vw)!important; max-height:96dvh!important; }
 </style>
 <style id="adm-extra-css">
-/* Ultra badge override */
-html body .title-ultra-badge{background:linear-gradient(110deg,#fff 0%,#e9d5ff 30%,#c084fc 55%,#f0abfc 75%,#fff 100%)!important;background-size:300% auto!important;-webkit-text-fill-color:transparent!important;animation:ultraTextShift 3s linear infinite!important}
-.ultra-star{display:inline-block;-webkit-text-fill-color:transparent;background:linear-gradient(135deg,#f0abfc,#c084fc,#818cf8);-webkit-background-clip:text;background-clip:text;font-size:0.65rem;animation:ultraStarSpin 4s linear infinite;transform-origin:center}
-@keyframes ultraStarSpin{0%{transform:rotate(0deg) scale(1)}50%{transform:rotate(180deg) scale(1.3)}100%{transform:rotate(360deg) scale(1)}}
+/* ══ Ultra badge — همیشه دیده میشه، روی هر تم ══ */
+html body .title-ultra-badge,
+.title-ultra-badge {
+  /* پس‌زمینه solid بنفش تیره که روی هر تمی کار می‌کنه */
+  background: linear-gradient(120deg, #4c1d95, #7c3aed, #a855f7, #7c3aed, #4c1d95) !important;
+  background-size: 300% auto !important;
+  -webkit-text-fill-color: #fff !important;
+  color: #fff !important;
+  animation: ultraBgShift 3s linear infinite !important;
+  font-size: 0.72rem !important;
+  font-weight: 900 !important;
+  padding: 5px 13px 5px 10px !important;
+  border-radius: 999px !important;
+  letter-spacing: 2.5px !important;
+  text-transform: uppercase !important;
+  /* بوردر انیمیشنی */
+  outline: 2px solid transparent !important;
+  outline-offset: 2px !important;
+  box-shadow:
+    0 0 0 2px #7c3aed,
+    0 0 16px rgba(168,85,247,.8),
+    0 0 36px rgba(124,58,237,.5),
+    inset 0 1px 0 rgba(255,255,255,.35) !important;
+  position: relative !important;
+  overflow: hidden !important;
+  isolation: isolate !important;
+}
+html body .title-ultra-badge::before,
+.title-ultra-badge::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,.45) 50%, transparent 70%) !important;
+  background-size: 200% 100% !important;
+  animation: ultraGloss 2.2s ease-in-out infinite !important;
+  pointer-events: none !important;
+  border-radius: 999px !important;
+}
+html body .title-ultra-badge::after,
+.title-ultra-badge::after {
+  display: none !important;
+}
+@keyframes ultraBgShift{0%{background-position:0% center;box-shadow:0 0 0 2px #7c3aed,0 0 16px rgba(168,85,247,.8),0 0 36px rgba(124,58,237,.5),inset 0 1px 0 rgba(255,255,255,.35)}50%{background-position:150% center;box-shadow:0 0 0 2px #a855f7,0 0 24px rgba(168,85,247,1),0 0 50px rgba(124,58,237,.7),inset 0 1px 0 rgba(255,255,255,.35)}100%{background-position:300% center;box-shadow:0 0 0 2px #7c3aed,0 0 16px rgba(168,85,247,.8),0 0 36px rgba(124,58,237,.5),inset 0 1px 0 rgba(255,255,255,.35)}}
+@keyframes ultraGloss{0%{background-position:-200% 0}100%{background-position:200% 0}}
+.ultra-star {
+  display: inline-block !important;
+  -webkit-text-fill-color: #f0abfc !important;
+  color: #f0abfc !important;
+  font-size: 0.72rem !important;
+  animation: ultraStarSpin 4s linear infinite !important;
+  transform-origin: center !important;
+  filter: drop-shadow(0 0 4px #f0abfc) !important;
+}
+@keyframes ultraStarSpin{0%{transform:rotate(0deg) scale(1)}50%{transform:rotate(180deg) scale(1.4)}100%{transform:rotate(360deg) scale(1)}}
 /* Admin exception & filium styles */
 .adm-exception-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:9px;background:#f5f1ff;border:1px solid #e9deff;font-size:.82rem;color:#3b0764}
 .adm-exception-item button{background:none;border:none;color:#be123c;cursor:pointer;font-size:.9rem;padding:2px 6px}
@@ -2698,6 +2748,539 @@ window.admShowSection=function(sec){
   if(sec==="exception")setTimeout(admLoadExceptionEmails,100);
   if(sec==="filium-upload")setTimeout(admRefreshFiliumList,100);
 };
+})();</script>
+<script id="ai-upgrade-js">(function(){
+/* ══════════════════════════════════════════════
+   CATS AI UPGRADE v3.0
+   - انتخاب رشته هنگام باز کردن اول
+   - پرامپت تخصصی کنکور
+   - استریم واقعی
+   - مد تمرکز (فلش‌کارت)
+   - آنالیز تصویر
+   ══════════════════════════════════════════════ */
+
+var CATTS_AI_KEY = "catts_ai_v3";
+
+/* ---- ذخیره/خواندن تنظیمات ---- */
+function loadAISettings(){
+  try { return JSON.parse(localStorage.getItem(CATTS_AI_KEY)||"{}") } catch(e){ return {} }
+}
+function saveAISettings(d){
+  try { var s=loadAISettings(); Object.assign(s,d); localStorage.setItem(CATTS_AI_KEY,JSON.stringify(s)) } catch(e){}
+}
+
+/* ---- اطلاعات کاربر ---- */
+function getUserTrack(){ return loadAISettings().track || null }
+function getUserGrade(){ return loadAISettings().grade || "دوازدهم" }
+function getUserName(){ 
+  try { return JSON.parse(localStorage.getItem("catts_user_profile")||"{}").name || "" } catch(e){ return "" }
+}
+
+/* ---- سیستم‌پرامپت پیشرفته ---- */
+function buildSystemPrompt(){
+  var track = getUserTrack() || "نامشخص";
+  var grade = getUserGrade();
+  var name = getUserName();
+  var subjects_math = ["ریاضی (۴ تست)","فیزیک (۲ تست)","شیمی (۲ تست)","هندسه (۲ تست)","حسابان (۲ تست)","آمار (۲ تست)","گسسته (۲ تست)","فارسی (۲ تست)","عربی (۲ تست)","دینی (۲ تست)","زبان انگلیسی (۲ تست)"];
+  var subjects_bio = ["زیست‌شناسی (۴ تست)","شیمی (۳ تست)","فیزیک (۲ تست)","ریاضی (۲ تست)","فارسی (۲ تست)","عربی (۲ تست)","دینی (۲ تست)","زبان انگلیسی (۲ تست)","زمین‌شناسی (۱ تست)"];
+  var subjects = track==="ریاضی" ? subjects_math : (track==="تجربی" ? subjects_bio : subjects_math.concat(subjects_bio));
+
+  /* آمار کاربر از localStorage */
+  var stats = "";
+  try {
+    var history = JSON.parse(localStorage.getItem("test_history")||"[]");
+    var recent = history.slice(-10);
+    if(recent.length){
+      var bySubject = {};
+      recent.forEach(function(r){
+        if(!bySubject[r.subject]) bySubject[r.subject]=[];
+        bySubject[r.subject].push(parseFloat(r.percent)||0);
+      });
+      var parts = [];
+      Object.keys(bySubject).forEach(function(s){
+        var arr=bySubject[s], avg=Math.round(arr.reduce(function(a,b){return a+b},0)/arr.length);
+        parts.push(s+": میانگین "+avg+"٪");
+      });
+      if(parts.length) stats = "\n\nآمار اخیر کاربر:\n"+parts.join("، ");
+    }
+  } catch(e){}
+
+  return "تو دستیار هوشمند تخصصی کنکور ایران هستی که در سامانه CATS (سامانه جامع تحلیل و تست‌زنی) فعالیت می‌کنی.\n\n" +
+  "اطلاعات کاربر:\n" +
+  "• نام: " + (name||"دانش‌آموز") + "\n" +
+  "• رشته: " + track + "\n" +
+  "• پایه: " + grade + "\n" +
+  "• دروس تخصصی رشته: " + subjects.join(", ") + "\n" +
+  stats + "\n\n" +
+  "قوانین سختگیرانه:\n" +
+  "۱. هیچ‌وقت درس زیست‌شناسی برای رشته ریاضی یا درس گسسته/حسابان برای رشته تجربی توصیه نده.\n" +
+  "۲. برنامه‌ریزی فقط بر اساس دروس رشته " + track + " باشد.\n" +
+  "۳. استانداردهای کنکور ایران: زمان ۱۸۰ دقیقه، هر تست صحیح ۳ نمره، غلط ۱- نمره.\n" +
+  "۴. اولویت‌بندی درس‌ها بر اساس ضریب و تعداد تست در کنکور سراسری باشد.\n" +
+  "۵. اگر اطلاعات آماری کاربر موجود است، برنامه را بر اساس ضعف‌های واقعی تنظیم کن.\n" +
+  "۶. جواب‌ها را کوتاه، کاربردی و بدون مقدمه‌چینی غیرضروری بده.\n" +
+  "۷. فارسی روان و صمیمی بنویس.\n" +
+  "۸. تاریخ امروز: " + new Date().toLocaleDateString("fa-IR") + "\n\n" +
+  "در تمام پاسخ‌ها اطلاعات را بر اساس رشته " + track + " فیلتر کن.";
+}
+
+/* ══ گفتگوی رشته ══ */
+function showTrackSelector(){
+  if(document.getElementById("ai-track-modal")) return;
+  var modal = document.createElement("div");
+  modal.id = "ai-track-modal";
+  modal.innerHTML = `
+  <div class="ai-track-box">
+    <div class="ai-track-head">
+      <div class="ai-track-avatar">🐼</div>
+      <h3>رشته‌ات رو انتخاب کن</h3>
+      <p>تا پاسخ‌ها دقیقاً مناسب رشته‌ات باشه</p>
+    </div>
+    <div class="ai-track-cards">
+      <button class="ai-track-card" data-track="ریاضی">
+        <span class="ai-track-icon">📐</span>
+        <b>رشته ریاضی</b>
+        <small>حسابان، فیزیک، شیمی، هندسه، گسسته</small>
+      </button>
+      <button class="ai-track-card" data-track="تجربی">
+        <span class="ai-track-icon">🧬</span>
+        <b>رشته تجربی</b>
+        <small>زیست‌شناسی، شیمی، فیزیک، ریاضی</small>
+      </button>
+    </div>
+    <div class="ai-track-grade">
+      <label>پایه تحصیلی:</label>
+      <div class="ai-track-grade-btns">
+        <button class="ai-grade-btn active" data-grade="دهم">دهم</button>
+        <button class="ai-grade-btn" data-grade="یازدهم">یازدهم</button>
+        <button class="ai-grade-btn active-default" data-grade="دوازدهم">دوازدهم</button>
+      </div>
+    </div>
+  </div>`;
+  modal.style.cssText = "position:fixed;inset:0;z-index:9999990;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.72);backdrop-filter:blur(12px)";
+  document.body.appendChild(modal);
+
+  var selectedGrade = "دوازدهم";
+  modal.querySelectorAll(".ai-grade-btn").forEach(function(b){
+    b.classList.toggle("active", b.dataset.grade === selectedGrade);
+    b.onclick = function(){
+      modal.querySelectorAll(".ai-grade-btn").forEach(function(x){ x.classList.remove("active") });
+      b.classList.add("active");
+      selectedGrade = b.dataset.grade;
+    };
+  });
+
+  modal.querySelectorAll(".ai-track-card").forEach(function(card){
+    card.onclick = function(){
+      var track = card.dataset.track;
+      saveAISettings({ track: track, grade: selectedGrade });
+      modal.remove();
+      updateAIHeader();
+      showTrackConfirmToast(track, selectedGrade);
+    };
+  });
+}
+
+function showTrackConfirmToast(track, grade){
+  var t = document.createElement("div");
+  t.style.cssText = "position:fixed;bottom:100px;left:50%;transform:translateX(-50%);z-index:9999995;background:linear-gradient(135deg,rgba(124,58,237,.95),rgba(109,28,209,.95));color:#fff;padding:12px 22px;border-radius:14px;font-size:.88rem;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.4);direction:rtl;white-space:nowrap";
+  t.textContent = "✅ رشته " + track + " — پایه " + grade + " ثبت شد!";
+  document.body.appendChild(t);
+  setTimeout(function(){ t.remove() }, 3000);
+}
+
+function updateAIHeader(){
+  var track = getUserTrack();
+  var badge = document.getElementById("ai-track-badge");
+  if(badge && track) badge.textContent = track;
+  var info = document.getElementById("ai-track-info");
+  if(info && track) { info.textContent = "رشته "+track+" | "+getUserGrade(); info.style.display=""; }
+}
+
+/* ══ استریم واقعی ══ */
+var currentAIController = null;
+var aiConversation = [];
+
+async function sendAIMessage(){
+  var input = document.getElementById("ai-input-text");
+  var text = (input ? input.value.trim() : "");
+  var imgWrap = document.getElementById("ai-image-preview-wrap");
+  var imgEl = imgWrap ? imgWrap.querySelector("img") : null;
+  var imgB64 = imgEl ? imgEl.src : null;
+
+  if(!text && !imgB64) return;
+  if(!getUserTrack()){ showTrackSelector(); return; }
+
+  if(input) input.value = "";
+  if(imgWrap) imgWrap.innerHTML = "";
+  window._aiCurrentImg = null;
+
+  /* نمایش پیام کاربر */
+  appendAIMsg("user", text, imgB64);
+
+  /* ساخت پیام برای API */
+  var userContent = [];
+  if(imgB64){ userContent.push({ type:"image", source:{ type:"base64", media_type:"image/jpeg", data: imgB64.split(",")[1]||imgB64 } }) }
+  if(text) userContent.push({ type:"text", text: text });
+  if(!userContent.length) return;
+
+  aiConversation.push({ role:"user", content: userContent.length===1 && userContent[0].type==="text" ? text : userContent });
+
+  /* نمایش نشانه تایپ */
+  var typingEl = appendAIMsg("assistant", null);
+  typingEl.classList.add("typing");
+  typingEl.innerHTML = '<span class="ai-typing-dots"><i></i><i></i><i></i></span>';
+
+  if(currentAIController) currentAIController.abort();
+  currentAIController = new AbortController();
+
+  try {
+    var sysPrompt = buildSystemPrompt();
+    var body = {
+      model: "claude-sonnet-4-6",
+      max_tokens: 1800,
+      stream: true,
+      system: sysPrompt,
+      messages: aiConversation.slice(-16)
+    };
+
+    var resp = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+      signal: currentAIController.signal
+    });
+
+    if(!resp.ok) throw new Error("API "+resp.status);
+    if(!resp.body) throw new Error("No stream");
+
+    typingEl.classList.remove("typing");
+    typingEl.innerHTML = "";
+
+    var reader = resp.body.getReader();
+    var decoder = new TextDecoder();
+    var fullText = "";
+    var buf = "";
+
+    while(true){
+      var chunk = await reader.read();
+      if(chunk.done) break;
+      buf += decoder.decode(chunk.value, {stream:true});
+      var lines = buf.split("\n");
+      buf = lines.pop();
+      for(var i=0;i<lines.length;i++){
+        var line = lines[i].trim();
+        if(!line.startsWith("data:")) continue;
+        var data = line.slice(5).trim();
+        if(data==="[DONE]") break;
+        try {
+          var evt = JSON.parse(data);
+          if(evt.type==="content_block_delta" && evt.delta && evt.delta.text){
+            fullText += evt.delta.text;
+            typingEl.innerHTML = formatAIText(fullText);
+            typingEl.scrollIntoView({block:"end",behavior:"smooth"});
+          }
+        } catch(e){}
+      }
+    }
+
+    if(fullText) aiConversation.push({ role:"assistant", content: fullText });
+    if(!fullText) typingEl.innerHTML = formatAIText("متوجه شدم! چیز دیگه‌ای هست؟");
+
+  } catch(e) {
+    if(e.name==="AbortError"){ typingEl.remove(); return; }
+    typingEl.classList.remove("typing");
+    typingEl.innerHTML = '<span style="color:var(--danger)">⚠️ خطا در اتصال. دوباره امتحان کن.</span>';
+  }
+
+  currentAIController = null;
+}
+
+function appendAIMsg(role, text, img){
+  var msgs = document.getElementById("ai-messages");
+  if(!msgs) return document.createElement("div");
+  var empty = msgs.querySelector(".ai-empty-state");
+  if(empty) empty.remove();
+  var wrap = document.createElement("div");
+  wrap.className = "ai-msg ai-msg-" + role;
+  if(role==="assistant"){
+    var av = document.createElement("div");
+    av.className = "ai-msg-avatar";
+    av.textContent = "🐼";
+    wrap.appendChild(av);
+  }
+  var bubble = document.createElement("div");
+  bubble.className = "ai-msg-bubble";
+  if(img){ var pi=document.createElement("img"); pi.src=img; pi.style.cssText="max-width:220px;border-radius:12px;margin-bottom:6px;display:block"; bubble.appendChild(pi); }
+  if(text) bubble.innerHTML += formatAIText(text);
+  wrap.appendChild(bubble);
+  if(role==="user"){
+    var av2=document.createElement("div"); av2.className="ai-msg-avatar ai-msg-avatar-user"; av2.textContent="👤"; wrap.appendChild(av2);
+  }
+  msgs.appendChild(wrap);
+  wrap.scrollIntoView({block:"end",behavior:"smooth"});
+  return bubble;
+}
+
+function formatAIText(t){
+  if(!t) return "";
+  return t
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+    .replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>")
+    .replace(/\*([^*]+)\*/g,"<em>$1</em>")
+    .replace(/`([^`]+)`/g,"<code>$1</code>")
+    .replace(/^### (.+)$/gm,"<h4>$1</h4>")
+    .replace(/^## (.+)$/gm,"<h3>$1</h3>")
+    .replace(/^# (.+)$/gm,"<h2>$1</h2>")
+    .replace(/^[-•] (.+)$/gm,"<li>$1</li>")
+    .replace(/(<li>.*<\/li>)/gs,"<ul>$1</ul>")
+    .replace(/\n\n/g,"<br><br>")
+    .replace(/\n/g,"<br>");
+}
+
+/* ══ مد تمرکز (فلش‌کارت AI) ══ */
+var focusCards = [];
+var focusIdx = 0;
+var focusFlipped = false;
+
+async function startFocusMode(){
+  var track = getUserTrack();
+  if(!track){ showTrackSelector(); return; }
+  var modal = document.createElement("div");
+  modal.id = "ai-focus-modal";
+  modal.innerHTML = `
+  <div class="ai-focus-box">
+    <div class="ai-focus-head">
+      <span class="ai-focus-title">🧠 مد تمرکز — رشته ${track}</span>
+      <button onclick="document.getElementById('ai-focus-modal').remove()" class="ai-focus-close">✕</button>
+    </div>
+    <div class="ai-focus-setup" id="ai-focus-setup">
+      <label>درس:</label>
+      <select id="ai-focus-subj" style="width:100%;margin-bottom:10px">
+        ${(track==="ریاضی"?["ریاضی","فیزیک","شیمی","هندسه","حسابان","آمار","گسسته"]:["زیست‌شناسی","شیمی","فیزیک","ریاضی","زمین‌شناسی"]).map(function(s){return '<option>'+s+'</option>'}).join("")}
+      </select>
+      <label>مبحث (اختیاری):</label>
+      <input type="text" id="ai-focus-topic" placeholder="مثل: مشتق، تقسیم سلولی..." style="width:100%;margin-bottom:12px">
+      <label>تعداد سوال:</label>
+      <div style="display:flex;gap:8px;margin-bottom:14px">
+        ${[5,10,15].map(function(n){return '<button class="ai-focus-cnt-btn'+(n===10?" active":"")+'" data-n="'+n+'">'+n+'</button>'}).join("")}
+      </div>
+      <button onclick="generateFocusCards()" class="ai-focus-start-btn">🚀 شروع فلش‌کارت</button>
+    </div>
+    <div class="ai-focus-cards" id="ai-focus-cards" style="display:none">
+      <div class="ai-focus-progress" id="ai-focus-progress"></div>
+      <div class="ai-focus-card" id="ai-focus-card" onclick="flipFocusCard()">
+        <div class="ai-focus-card-inner" id="ai-focus-card-inner">
+          <div class="ai-focus-front" id="ai-focus-front"></div>
+          <div class="ai-focus-back" id="ai-focus-back"></div>
+        </div>
+      </div>
+      <div class="ai-focus-hint" id="ai-focus-hint">برای دیدن جواب کلیک کن 👆</div>
+      <div class="ai-focus-nav">
+        <button onclick="prevFocusCard()" class="ai-focus-nav-btn">◀ قبلی</button>
+        <button onclick="nextFocusCard()" class="ai-focus-nav-btn primary">بعدی ▶</button>
+      </div>
+    </div>
+  </div>`;
+  modal.style.cssText = "position:fixed;inset:0;z-index:9999990;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.72);backdrop-filter:blur(12px)";
+  document.body.appendChild(modal);
+
+  var selN = 10;
+  modal.querySelectorAll(".ai-focus-cnt-btn").forEach(function(b){
+    b.onclick = function(){
+      modal.querySelectorAll(".ai-focus-cnt-btn").forEach(function(x){ x.classList.remove("active") });
+      b.classList.add("active"); selN = +b.dataset.n;
+    };
+  });
+  window._focusSelN = function(){ return selN; };
+}
+
+window.generateFocusCards = async function(){
+  var subj = document.getElementById("ai-focus-subj").value;
+  var topic = document.getElementById("ai-focus-topic").value.trim();
+  var n = window._focusSelN ? window._focusSelN() : 10;
+  var setup = document.getElementById("ai-focus-setup");
+  var cards = document.getElementById("ai-focus-cards");
+  setup.innerHTML = '<div style="text-align:center;padding:30px"><div class="ai-typing-dots"><i></i><i></i><i></i></div><p style="margin-top:12px;color:var(--text-secondary)">در حال ساخت '+n+' سوال '+subj+'...</p></div>';
+  cards.style.display = "none";
+
+  try {
+    var prompt = "برای کنکور سراسری رشته "+getUserTrack()+" — درس "+subj+(topic?" — مبحث "+topic:"")+", دقیقاً "+n+" سوال چهارگزینه‌ای ساده و آزمونی بساز.\n\nخروجی فقط JSON خالص باشد (بدون markdown):\n[\n  {\"q\":\"متن سوال\",\"opts\":[\"الف\",\"ب\",\"ج\",\"د\"],\"ans\":0,\"exp\":\"توضیح مختصر جواب\"},\n  ...\n]";
+    var resp = await fetch("https://api.anthropic.com/v1/messages",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({ model:"claude-sonnet-4-6", max_tokens:2000, messages:[{role:"user",content:prompt}] })
+    });
+    var data = await resp.json();
+    var txt = (data.content||[]).map(function(c){return c.text||""}).join("");
+    var clean = txt.replace(/```json|```/g,"").trim();
+    focusCards = JSON.parse(clean);
+    focusIdx = 0; focusFlipped = false;
+    setup.innerHTML = "";
+    cards.style.display = "";
+    renderFocusCard();
+  } catch(e){
+    setup.innerHTML = '<p style="color:var(--danger);text-align:center">⚠️ خطا در ساخت سوالات. دوباره امتحان کن.</p><button onclick="document.getElementById(\'ai-focus-modal\').remove()" style="margin:10px auto;display:block" class="ai-focus-start-btn">بستن</button>';
+  }
+};
+
+window.renderFocusCard = function(){
+  if(!focusCards.length) return;
+  var c = focusCards[focusIdx];
+  document.getElementById("ai-focus-progress").textContent = "سوال "+(focusIdx+1)+" از "+focusCards.length;
+  document.getElementById("ai-focus-front").innerHTML = "<b>"+c.q+"</b><div class='ai-focus-opts'>"+c.opts.map(function(o,i){return "<div class='ai-focus-opt'>"+["الف","ب","ج","د"][i]+") "+o+"</div>"}).join("")+"</div>";
+  document.getElementById("ai-focus-back").innerHTML = "<div class='ai-focus-answer'>✅ جواب: "+["الف","ب","ج","د"][c.ans]+") "+c.opts[c.ans]+"</div><p class='ai-focus-exp'>"+c.exp+"</p>";
+  var inner = document.getElementById("ai-focus-card-inner");
+  inner.classList.remove("flipped"); focusFlipped = false;
+  document.getElementById("ai-focus-hint").style.display = "";
+};
+window.flipFocusCard = function(){
+  var inner = document.getElementById("ai-focus-card-inner");
+  focusFlipped = !focusFlipped;
+  inner.classList.toggle("flipped", focusFlipped);
+  document.getElementById("ai-focus-hint").style.display = focusFlipped ? "none" : "";
+};
+window.nextFocusCard = function(){ if(focusIdx < focusCards.length-1){ focusIdx++; renderFocusCard(); } };
+window.prevFocusCard = function(){ if(focusIdx > 0){ focusIdx--; renderFocusCard(); } };
+
+/* ══ CSS برای همه ویژگی‌ها ══ */
+var style = document.createElement("style");
+style.textContent = `
+/* Track selector */
+.ai-track-box{background:linear-gradient(145deg,rgba(22,16,37,.98),rgba(12,8,20,.98));border:1px solid rgba(140,98,240,.3);border-radius:24px;padding:28px 24px;width:min(460px,96vw);max-height:90vh;overflow:auto}
+.ai-track-head{text-align:center;margin-bottom:22px}
+.ai-track-avatar{font-size:3rem;margin-bottom:10px}
+.ai-track-head h3{font-size:1.3rem;font-weight:900;margin-bottom:6px}
+.ai-track-head p{color:var(--text-secondary);font-size:.85rem}
+.ai-track-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.ai-track-card{padding:18px 14px;border-radius:18px;border:2px solid rgba(140,98,240,.25);background:rgba(140,98,240,.07);cursor:pointer;text-align:center;transition:.2s;display:flex;flex-direction:column;align-items:center;gap:8px}
+.ai-track-card:hover{border-color:#8c62f0;background:rgba(140,98,240,.18);transform:translateY(-3px)}
+.ai-track-icon{font-size:2rem}
+.ai-track-card b{font-size:.95rem;font-weight:800}
+.ai-track-card small{color:var(--text-secondary);font-size:.72rem;line-height:1.6}
+.ai-track-grade{margin-top:4px}
+.ai-track-grade label{font-size:.8rem;color:var(--text-secondary);display:block;margin-bottom:8px;font-weight:700}
+.ai-track-grade-btns{display:flex;gap:8px}
+.ai-grade-btn{flex:1;height:36px;border-radius:12px;border:1px solid rgba(140,98,240,.3);background:rgba(140,98,240,.07);color:var(--text-secondary);font:inherit;font-size:.82rem;font-weight:700;cursor:pointer;transition:.15s}
+.ai-grade-btn.active{background:linear-gradient(135deg,#8c62f0,#6d28d9);color:#fff;border-color:transparent}
+/* AI messages */
+.ai-msg{display:flex;align-items:flex-start;gap:10px;margin-bottom:16px;animation:fadeInUp .25s ease}
+.ai-msg-user{flex-direction:row-reverse}
+.ai-msg-avatar{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;background:rgba(140,98,240,.12);border:1px solid rgba(140,98,240,.2)}
+.ai-msg-avatar-user{background:rgba(255,255,255,.08)}
+.ai-msg-bubble{max-width:82%;padding:12px 16px;border-radius:18px;line-height:1.9;font-size:.88rem}
+.ai-msg-assistant .ai-msg-bubble{background:rgba(140,98,240,.1);border:1px solid rgba(140,98,240,.2);border-radius:4px 18px 18px 18px}
+.ai-msg-user .ai-msg-bubble{background:linear-gradient(135deg,rgba(140,98,240,.35),rgba(109,28,209,.35));border:1px solid rgba(140,98,240,.3);border-radius:18px 4px 18px 18px;text-align:right}
+.ai-msg-bubble h2,.ai-msg-bubble h3,.ai-msg-bubble h4{color:var(--accent);margin:8px 0 4px}
+.ai-msg-bubble ul{padding-right:18px;margin:4px 0}
+.ai-msg-bubble code{background:rgba(255,255,255,.1);padding:2px 6px;border-radius:6px;font-family:var(--font-mono);font-size:.82em}
+.ai-typing-dots{display:inline-flex;gap:5px;align-items:center;padding:4px 0}
+.ai-typing-dots i{width:7px;height:7px;border-radius:50%;background:#8c62f0;animation:aiBounce 1.2s ease-in-out infinite}
+.ai-typing-dots i:nth-child(2){animation-delay:.2s}
+.ai-typing-dots i:nth-child(3){animation-delay:.4s}
+@keyframes aiBounce{0%,80%,100%{transform:scale(0.6);opacity:.5}40%{transform:scale(1.1);opacity:1}}
+/* Focus mode */
+.ai-focus-box{background:linear-gradient(145deg,rgba(22,16,37,.98),rgba(12,8,20,.98));border:1px solid rgba(140,98,240,.3);border-radius:24px;padding:24px;width:min(520px,96vw);max-height:92vh;overflow:auto}
+.ai-focus-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.ai-focus-title{font-size:1.05rem;font-weight:800}
+.ai-focus-close{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:var(--text-primary);cursor:pointer;font-size:1rem}
+.ai-focus-start-btn{width:100%;padding:13px;border-radius:14px;border:none;background:linear-gradient(135deg,#8c62f0,#6d28d9);color:#fff;font:inherit;font-size:.95rem;font-weight:800;cursor:pointer}
+.ai-focus-cnt-btn{padding:8px 18px;border-radius:12px;border:1px solid rgba(140,98,240,.3);background:rgba(140,98,240,.07);color:var(--text-secondary);font:inherit;font-weight:700;cursor:pointer}
+.ai-focus-cnt-btn.active{background:linear-gradient(135deg,#8c62f0,#6d28d9);color:#fff;border-color:transparent}
+.ai-focus-progress{text-align:center;font-size:.8rem;color:var(--text-secondary);margin-bottom:14px;font-weight:700}
+.ai-focus-card{perspective:1000px;cursor:pointer;min-height:220px}
+.ai-focus-card-inner{position:relative;width:100%;min-height:220px;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.25,.46,.45,.94)}
+.ai-focus-card-inner.flipped{transform:rotateY(180deg)}
+.ai-focus-front,.ai-focus-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;padding:20px;display:flex;flex-direction:column;justify-content:center}
+.ai-focus-front{background:linear-gradient(135deg,rgba(140,98,240,.12),rgba(109,28,209,.08));border:1px solid rgba(140,98,240,.25)}
+.ai-focus-back{background:linear-gradient(135deg,rgba(16,185,129,.12),rgba(16,185,129,.06));border:1px solid rgba(16,185,129,.3);transform:rotateY(180deg)}
+.ai-focus-opts{margin-top:12px;display:flex;flex-direction:column;gap:7px}
+.ai-focus-opt{padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.04);font-size:.82rem;border:1px solid rgba(255,255,255,.07)}
+.ai-focus-answer{font-size:1rem;font-weight:800;color:#34d399;margin-bottom:10px}
+.ai-focus-exp{font-size:.82rem;color:var(--text-secondary);line-height:1.8}
+.ai-focus-hint{text-align:center;color:var(--text-secondary);font-size:.78rem;margin-top:10px}
+.ai-focus-nav{display:flex;gap:10px;margin-top:14px}
+.ai-focus-nav-btn{flex:1;padding:11px;border-radius:14px;border:1px solid rgba(140,98,240,.3);background:rgba(140,98,240,.08);color:var(--text-primary);font:inherit;font-weight:700;cursor:pointer}
+.ai-focus-nav-btn.primary{background:linear-gradient(135deg,#8c62f0,#6d28d9);color:#fff;border-color:transparent}
+`;
+document.head.appendChild(style);
+
+/* ══ اضافه کردن دکمه‌های مد تمرکز و رشته به هدر AI ══ */
+function enhanceAIPanel(){
+  var header = document.querySelector(".ai-panel-header .ai-header-title");
+  if(!header || document.getElementById("ai-track-badge")) return;
+
+  /* بج رشته */
+  var badge = document.createElement("span");
+  badge.id = "ai-track-badge";
+  badge.style.cssText = "font-size:.6rem;font-weight:800;padding:3px 9px;border-radius:999px;background:linear-gradient(135deg,rgba(140,98,240,.3),rgba(109,28,209,.3));border:1px solid rgba(140,98,240,.4);margin-right:8px;cursor:pointer";
+  var track = getUserTrack();
+  badge.textContent = track || "انتخاب رشته";
+  badge.onclick = function(){ showTrackSelector(); };
+  header.appendChild(badge);
+
+  /* دکمه مد تمرکز */
+  var focusBtn = document.querySelector(".ai-panel-header");
+  if(focusBtn && !document.getElementById("ai-focus-btn")){
+    var fb = document.createElement("button");
+    fb.id = "ai-focus-btn";
+    fb.className = "ai-header-btn";
+    fb.title = "مد تمرکز";
+    fb.textContent = "🧠";
+    fb.onclick = startFocusMode;
+    var closeBtn = focusBtn.querySelector('[onclick*="toggleAIPanel"]');
+    if(closeBtn) focusBtn.querySelector(".ai-header-actions").insertBefore(fb, closeBtn);
+    else focusBtn.appendChild(fb);
+  }
+
+  /* دکمه پاک کردن گفتگو */
+  if(!document.getElementById("ai-clear-btn")){
+    var cb = document.createElement("button");
+    cb.id = "ai-clear-btn";
+    cb.className = "ai-header-btn";
+    cb.title = "پاک کردن گفتگو";
+    cb.textContent = "🗑";
+    cb.onclick = function(){
+      aiConversation = [];
+      var msgs = document.getElementById("ai-messages");
+      if(msgs){ msgs.innerHTML = '<div class="ai-empty-state"><div class="ai-avatar">🐼</div>گفتگو پاک شد. سوالت چیه؟</div>'; }
+    };
+    var actions = document.querySelector(".ai-header-actions");
+    if(actions){ var focusBtnEl = document.getElementById("ai-focus-btn"); if(focusBtnEl) actions.insertBefore(cb,focusBtnEl); else actions.appendChild(cb); }
+  }
+
+  /* نمایش رشته ذخیره‌شده */
+  updateAIHeader();
+}
+
+/* ══ override sendAIMessage اصلی ══ */
+window.sendAIMessage = function(){
+  if(!getUserTrack()){ showTrackSelector(); return; }
+  sendAIMessage().catch(function(){});
+};
+
+/* ══ نمایش selector اولین بار ══ */
+var origToggleAI = window.toggleAIPanel;
+window.toggleAIPanel = function(open){
+  if(origToggleAI) origToggleAI.apply(this, arguments);
+  if(open !== false){
+    setTimeout(function(){
+      enhanceAIPanel();
+      if(!getUserTrack()){ setTimeout(showTrackSelector, 400); }
+    }, 150);
+  }
+};
+
+/* ══ init ══ */
+setTimeout(function(){
+  enhanceAIPanel();
+  /* listen for AI panel open by click */
+  document.addEventListener("click", function(e){
+    var b = e.target.closest && e.target.closest("[data-ai-open],[onclick*='toggleAIPanel'],[id='ai-badge']");
+    if(b) setTimeout(function(){ enhanceAIPanel(); }, 300);
+  });
+}, 800);
+
 })();</script>
 <script id="bank-js">(function(){var D=document,box=null,frame=null,rail=null;function b64text(b){var bin=atob(b),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new TextDecoder("utf-8").decode(u)}function ensure(){if(box)return box;var ex=D.getElementById("tab-exams")||D.getElementById("tab-manage");if(!ex||!window.__EMB_BANK)return null;box=D.createElement("div");box.id="tab-bank";box.className="tab-content";box.innerHTML='<div class="bk-head"><b>بانک تست</b><small>سؤال‌ها، کتاب‌ها و آزمون‌های خودت؛ روی همین دستگاه ذخیره می‌شوند</small></div>';frame=D.createElement("iframe");frame.id="bank-frame";frame.title="بانک تست";frame.className="bk-frame";frame.srcdoc=b64text(window.__EMB_BANK);box.appendChild(frame);ex.parentNode.insertBefore(box,ex.nextSibling);return box}function addRail(){if(D.querySelector('.tab-btn[data-adm-tab="tab-bank"]'))return;var ref=D.querySelector('.tab-btn[data-adm-tab="tab-exams"]');if(!ref)return;rail=D.createElement("button");rail.type="button";rail.className="tab-btn";rail.setAttribute("data-adm-tab","tab-bank");rail.innerHTML='<span class="tab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span class="tab-label">بانک تست</span>';rail.addEventListener("click",function(){ensure();if(typeof switchTab==="function")switchTab("tab-bank",rail)});ref.insertAdjacentElement("afterend",rail);var old=ref.querySelector(".tab-label");if(old&&old.textContent.indexOf("بانک تست")===0)old.textContent="مؤسسات آزمون"}var n=0,t=setInterval(function(){addRail();if(rail||++n>60)clearInterval(t)},500)})();</script>
 <script id="mg-js">(function(){var D=document;function fa(n2){return String(n2).replace(/\d/g,function(x){return"۰۱۲۳۴۵۶۷۸۹"[x]})}function esc(t2){return String(t2==null?"":t2).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}function money(n2){return fa(Math.round(n2).toString().replace(/\B(?=(\d{3})+(?!\d))/g,"٬"))+" تومان"}function st(){return window.CATSSub&&CATSSub._st||{}}function cli(){try{return getSupabaseClient()}catch(e){return null}}function note(t2,m){try{if(typeof showReminderToast==="function")return showReminderToast(t2,m||"")}catch(e){}try{alert(t2+(m?"\n"+m:""))}catch(e){}}function lockCfg(){try{return JSON.parse(localStorage.getItem("catts_lock_v1")||"null")||{}}catch(e){return{}}}function secCard(){var c=D.createElement("div");c.id="mg-security";c.className="glass-card mg-card";c.innerHTML='<div class="mg-h"><b>امنیت ورود</b><small>اثرانگشت و پین روی همین دستگاه</small></div><div class="mg-rows" id="mg-sec-rows"></div>';c.addEventListener("click",function(e){var b=e.target.closest("[data-mg]");if(!b)return;var k=b.getAttribute("data-mg");if(k==="bio"){if(!(window.CATSLock&&CATSLock.regBio)){note("این دستگاه اثرانگشت را پشتیبانی نمی‌کند");return}CATSLock.regBio().then(function(){note("اثرانگشت ثبت شد ✅","از این به بعد می‌توانی با آن وارد شوی.");paintSec()}).catch(function(){note("ثبت اثرانگشت انجام نشد")})}else if(k==="nobio"){var c2=lockCfg();delete c2.bio;if(!c2.h)localStorage.removeItem("catts_lock_v1");else localStorage.setItem("catts_lock_v1",JSON.stringify(c2));paintSec();note("اثرانگشت حذف شد")}else if(k==="pin"){var p=prompt("پین جدید (۴ تا ۸ رقم):","");if(p==null)return;if(!/^\d{4,8}$/.test(p.trim())){note("پین باید ۴ تا ۸ رقم باشد");return}CATSLock.setPin(p.trim()).then(function(){note("پین ذخیره شد ✅");paintSec()})}else if(k==="nopin"){var c3=lockCfg();if(!confirm("پین حذف شود؟"))return;delete c3.h;delete c3.s;if(!c3.bio)localStorage.removeItem("catts_lock_v1");else localStorage.setItem("catts_lock_v1",JSON.stringify(c3));paintSec()}else if(k==="now"){try{CATSLock.show()}catch(x){}}});return c}function paintSec(){var r=D.getElementById("mg-sec-rows");if(!r)return;var c=lockCfg(),ok=!!window.PublicKeyCredential;r.innerHTML='<div class="mg-row"><div><b>اثرانگشت</b><small>'+(c.bio?"فعال است":ok?"هنوز ثبت نشده":"این دستگاه پشتیبانی نمی‌کند")+"</small></div><span>"+(c.bio?'<button type="button" class="mg-b dng" data-mg="nobio">حذف</button>':'<button type="button" class="mg-b" data-mg="bio"'+(ok?"":" disabled")+">ثبت اثرانگشت</button>")+'</span></div><div class="mg-row"><div><b>پین</b><small>'+(c.h?"فعال است":"تنظیم نشده")+'</small></div><span><button type="button" class="mg-b" data-mg="pin">'+(c.h?"تغییر پین":"تنظیم پین")+"</button>"+(c.h?'<button type="button" class="mg-b dng" data-mg="nopin">حذف</button>':"")+"</span></div>"+(c.h||c.bio?'<div class="mg-row"><div><b>قفل فوری</b><small>همین حالا برنامه را قفل کن</small></div><span><button type="button" class="mg-b" data-mg="now">قفل کن</button></span></div>':"")}function priceCard(){var c=D.createElement("div");c.id="mg-prices";c.className="glass-card mg-card";c.innerHTML='<div class="mg-h"><b>قیمت دوره‌ها</b><small id="mg-pr-sub">در حال بارگذاری…</small></div><div class="mg-rows" id="mg-pr-rows"></div>';c.addEventListener("click",function(e){var b=e.target.closest("[data-pr]");if(!b)return;savePlan(b.getAttribute("data-pr"))});return c}function paintPrices(){var rows=D.getElementById("mg-pr-rows"),sub=D.getElementById("mg-pr-sub");if(!rows)return;var c=cli();if(!c){sub.textContent="اتصال ابری برقرار نیست";return}c.from("plans").select("*").order("sort").then(function(r){var list=r.data||[],admin=!!st().admin;sub.textContent=admin?"می‌توانی قیمت و مدت را تغییر بدهی":"قیمت‌ها از پشتیبان می‌آید";rows.innerHTML=list.map(function(p){var edit=admin?'<input class="mg-in" data-f="price" data-id="'+esc(p.id)+'" value="'+p.price_toman+'" inputmode="numeric"><input class="mg-in sm" data-f="days" data-id="'+esc(p.id)+'" value="'+p.duration_days+'" inputmode="numeric"><button type="button" class="mg-b" data-pr="'+esc(p.id)+'">ذخیره</button>':"";return'<div class="mg-row"><div><b>'+esc(p.title)+"</b><small>"+fa(p.duration_days)+" روز · "+money(p.price_toman)+'</small></div><span class="mg-ed">'+edit+"</span></div>"}).join("")||"<small>پلنی ثبت نشده است.</small>"})}function savePlan(id){var price=+D.querySelector('.mg-in[data-f="price"][data-id="'+id+'"]').value.replace(/[^\d]/g,""),days=+D.querySelector('.mg-in[data-f="days"][data-id="'+id+'"]').value.replace(/[^\d]/g,"");if(!price||!days){note("قیمت و مدت باید عدد باشند");return}var c=cli();c.from("plans").update({price_toman:price,duration_days:days}).eq("id",id).select("id").then(function(r){if(r.error){note("ذخیره نشد",r.error.message);return}if(!r.data||!r.data.length){note("ذخیره نشد","فقط مدیر می‌تواند قیمت را تغییر دهد. فایل plans_admin.sql را اجرا کن.");return}note("قیمت ذخیره شد ✅","");try{CATSSub.refresh()}catch(e){}paintPrices()})}function mount(){var tab=D.getElementById("tab-manage");if(!tab||D.getElementById("mg-security"))return;var wrap=D.createElement("div");wrap.className="mg-wrap";wrap.appendChild(secCard());wrap.appendChild(priceCard());tab.insertBefore(wrap,tab.firstChild);paintSec();paintPrices()}var css=".mg-wrap{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}@media(max-width:820px){.mg-wrap{grid-template-columns:1fr}}.mg-card{padding:16px!important}.mg-h b{display:block;font-size:.98rem;color:#2e1065}.mg-h small{color:#6b5b95;font-size:.78rem}.mg-rows{display:flex;flex-direction:column;gap:8px;margin-top:12px}.mg-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:14px;border:1px solid #ece4fb;background:#fbf9ff}.mg-row b{display:block;font-size:.86rem;color:#2e1065}.mg-row small{color:#6b5b95;font-size:.74rem}.mg-row span{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.mg-b{height:34px;padding:0 14px;border-radius:11px;border:0;background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;font:inherit;font-size:.78rem;font-weight:800;cursor:pointer}.mg-b.dng{background:#fff0f3;color:#be123c;border:1px solid #fecdd3}.mg-b:disabled{opacity:.45}.mg-in{width:110px;height:34px;padding:0 10px;border-radius:10px;border:1px solid #e3d5ff;background:#fff;color:#2e1065;font:inherit;font-size:.8rem;text-align:center}.mg-in.sm{width:72px}";var st2=D.createElement("style");st2.id="mg-css";st2.textContent=css;D.head.appendChild(st2);var n=0,t=setInterval(function(){mount();if(D.getElementById("mg-security")||++n>60)clearInterval(t)},500);setInterval(function(){if(D.getElementById("mg-prices")&&!D.getElementById("mg-pr-rows").__ok){D.getElementById("mg-pr-rows").__ok=1}},2e3);window.CATSMgmt={paintSec,paintPrices}})();</script>
