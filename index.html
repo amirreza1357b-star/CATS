@@ -2568,6 +2568,37 @@ body.light-mode .app-bar-icons{background:linear-gradient(180deg,rgba(255,255,25
   margin:0!important;max-width:none!important;border-radius:0!important;
 }
 #bank-frame { flex:1!important;width:100%!important;border:none!important;min-height:0!important; }
+
+/* دکمه بازگشت بانک تست */
+#bank-back-btn {
+  display:none;
+  position:fixed;
+  top:14px;
+  right:16px;
+  z-index:99995;
+  background:linear-gradient(135deg,rgba(30,18,50,.92),rgba(60,30,100,.92));
+  border:1px solid rgba(179,143,246,.35);
+  color:#f0e6ff;
+  border-radius:14px;
+  padding:9px 18px 9px 14px;
+  font-family:inherit;
+  font-size:.88rem;
+  font-weight:800;
+  cursor:pointer;
+  backdrop-filter:blur(12px);
+  box-shadow:0 4px 20px rgba(0,0,0,.45),0 0 0 1px rgba(179,143,246,.12);
+  align-items:center;
+  gap:8px;
+  direction:rtl;
+  transition:transform .15s,box-shadow .15s;
+}
+#bank-back-btn:hover {
+  transform:translateY(-2px);
+  box-shadow:0 8px 28px rgba(0,0,0,.55),0 0 16px rgba(140,98,240,.3);
+}
+#bank-back-btn:active { transform:scale(.96); }
+#tab-bank.tab-content.active ~ #bank-back-btn,
+body.bank-active #bank-back-btn { display:flex!important; }
 /* ══ فایلیوم فول‌اسکرین ══ */
 #br-app.show { z-index:99985!important; }
 /* ══ بخش آرامش و صدا — بزرگ‌تر ══ */
@@ -3222,6 +3253,194 @@ html body.cats-pro .cats-ai-context-note{margin:0 0 10px;padding:9px 11px;border
 </script>
 
 
+<style id="all-fixes-css">
+/* ══ ۱. دکمه‌های داشبورد (cats-next-action) — بدون cats-pro ══ */
+#cats-next-action {
+  margin:0 0 20px!important;
+  padding:0!important;
+  overflow:hidden!important;
+  border:1px solid rgba(140,98,240,.22)!important;
+  background:linear-gradient(135deg,rgba(140,98,240,.09),rgba(192,132,252,.06) 55%,rgba(255,255,255,.04))!important;
+  box-shadow:0 8px 28px rgba(0,0,0,.18)!important;
+}
+#cats-next-action .cats-na-inner {
+  display:flex!important;align-items:center!important;justify-content:space-between!important;gap:16px!important;padding:16px 20px!important;
+}
+#cats-next-action .cats-na-kicker {
+  font-size:.7rem!important;font-weight:900!important;color:var(--accent)!important;margin-bottom:4px!important;letter-spacing:.3px!important;
+}
+#cats-next-action .cats-na-title {
+  font-size:1rem!important;font-weight:900!important;color:var(--text-primary)!important;margin-bottom:4px!important;
+}
+#cats-next-action .cats-na-desc {
+  font-size:.76rem!important;line-height:1.9!important;color:var(--text-secondary)!important;
+}
+#cats-next-action .cats-na-actions {
+  display:flex!important;gap:8px!important;flex-wrap:wrap!important;flex:none!important;
+}
+#cats-next-action .cats-na-actions button {
+  border:none!important;
+  border-radius:14px!important;
+  padding:10px 16px!important;
+  min-height:40px!important;
+  font:inherit!important;
+  font-size:.8rem!important;
+  font-weight:800!important;
+  cursor:pointer!important;
+  color:#fff!important;
+  background:linear-gradient(135deg,rgba(140,98,240,.7),rgba(109,28,209,.85))!important;
+  box-shadow:0 4px 16px rgba(140,98,240,.3)!important;
+  transition:transform .15s,box-shadow .15s!important;
+}
+#cats-next-action .cats-na-actions button.secondary {
+  color:var(--text-primary)!important;
+  background:rgba(140,98,240,.1)!important;
+  border:1px solid rgba(140,98,240,.25)!important;
+  box-shadow:none!important;
+}
+#cats-next-action .cats-na-actions button:hover {
+  transform:translateY(-2px)!important;
+  box-shadow:0 8px 22px rgba(140,98,240,.4)!important;
+}
+@media(max-width:650px) {
+  #cats-next-action .cats-na-inner { flex-direction:column!important; padding:14px!important; }
+  #cats-next-action .cats-na-actions { width:100%!important; }
+  #cats-next-action .cats-na-actions button { flex:1!important; }
+}
+
+/* ══ ۲. Ultra Badge — حماسی و منحصر به فرد ══ */
+.title-pro-badge.title-ultra-badge,
+html body .title-ultra-badge {
+  --ua: #7c3aed;
+  --ub: #c084fc;
+  --uc: #e879f9;
+  display:inline-flex!important;
+  align-items:center!important;
+  gap:5px!important;
+  position:relative!important;
+  isolation:isolate!important;
+  padding:5px 14px 5px 10px!important;
+  border-radius:999px!important;
+  font-size:0.73rem!important;
+  font-weight:900!important;
+  letter-spacing:2.5px!important;
+  text-transform:uppercase!important;
+  -webkit-text-fill-color:#fff!important;
+  color:#fff!important;
+  background:linear-gradient(120deg,var(--ua),var(--ub),var(--uc),var(--ub),var(--ua))!important;
+  background-size:300% 100%!important;
+  animation:ultraPulse 3s linear infinite,ultraGlow 2.5s ease-in-out infinite alternate!important;
+  box-shadow:
+    0 0 0 1.5px rgba(192,132,252,.5),
+    0 0 18px rgba(192,132,252,.7),
+    0 0 38px rgba(124,58,237,.4),
+    inset 0 1px 0 rgba(255,255,255,.4)!important;
+  overflow:hidden!important;
+  border:none!important;
+  outline:none!important;
+}
+@keyframes ultraPulse {
+  0%   { background-position:0% 0; }
+  100% { background-position:300% 0; }
+}
+@keyframes ultraGlow {
+  from { box-shadow:0 0 0 1.5px rgba(192,132,252,.5),0 0 14px rgba(192,132,252,.6),0 0 30px rgba(124,58,237,.35),inset 0 1px 0 rgba(255,255,255,.4); }
+  to   { box-shadow:0 0 0 2px rgba(232,121,249,.8),0 0 28px rgba(232,121,249,.9),0 0 55px rgba(124,58,237,.6),inset 0 1px 0 rgba(255,255,255,.5); }
+}
+/* لایه درخشش */
+html body .title-ultra-badge::before,
+.title-ultra-badge::before {
+  content:""!important;
+  position:absolute!important;
+  inset:0!important;
+  background:linear-gradient(105deg,transparent 25%,rgba(255,255,255,.55) 50%,transparent 75%)!important;
+  background-size:300% 100%!important;
+  animation:ultraShine 2s ease-in-out infinite!important;
+  pointer-events:none!important;
+  border-radius:999px!important;
+  z-index:1!important;
+}
+@keyframes ultraShine {
+  0%   { background-position:150% 0; }
+  100% { background-position:-150% 0; }
+}
+html body .title-ultra-badge::after { display:none!important; }
+
+/* ستاره */
+.ultra-star {
+  display:inline-flex!important;
+  -webkit-text-fill-color:#fde68a!important;
+  color:#fde68a!important;
+  font-size:0.75rem!important;
+  animation:ultraStarSpin 3s linear infinite!important;
+  transform-origin:center!important;
+  filter:drop-shadow(0 0 5px #fde68a)!important;
+  position:relative!important;
+  z-index:2!important;
+}
+@keyframes ultraStarSpin {
+  0%   { transform:rotate(0deg) scale(1); }
+  50%  { transform:rotate(180deg) scale(1.5); }
+  100% { transform:rotate(360deg) scale(1); }
+}
+</style>
+<button id="bank-back-btn" onclick="bankGoBack()" title="بازگشت از بانک تست">
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M19 12H5M12 5l-7 7 7 7"/>
+  </svg>
+  بازگشت
+</button>
+<script id="bank-back-js">(function(){
+  function bankGoBack(){
+    // پیدا کردن تب قبلی و رفتن به داشبورد
+    var tabBtns = document.querySelectorAll('.tab-btn');
+    var dashBtn = document.querySelector('[data-adm-tab="tab-dashboard"]');
+    if(typeof switchTab === 'function' && dashBtn) {
+      switchTab('tab-dashboard', dashBtn);
+    } else {
+      // اگر switchTab موجود نبود
+      document.querySelectorAll('.tab-content').forEach(function(t){ t.classList.remove('active'); });
+      document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+      var dash = document.getElementById('tab-dashboard');
+      if(dash) dash.classList.add('active');
+      if(dashBtn) dashBtn.classList.add('active');
+    }
+    document.body.classList.remove('bank-active');
+  }
+  window.bankGoBack = bankGoBack;
+
+  // وقتی تب بانک تست فعال می‌شه، بدنه کلاس می‌گیره
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest('[data-adm-tab="tab-bank"], [onclick*="tab-bank"]');
+    if(btn) {
+      setTimeout(function(){
+        var bankTab = document.getElementById('tab-bank');
+        if(bankTab && bankTab.classList.contains('active')){
+          document.body.classList.add('bank-active');
+        }
+      }, 80);
+    }
+  });
+
+  // همچنین با MutationObserver چک کنیم
+  var bankObs = new MutationObserver(function(){
+    var bankTab = document.getElementById('tab-bank');
+    var backBtn = document.getElementById('bank-back-btn');
+    if(!bankTab || !backBtn) return;
+    var isActive = bankTab.classList.contains('active');
+    backBtn.style.display = isActive ? 'flex' : 'none';
+    document.body.classList.toggle('bank-active', isActive);
+  });
+  
+  setTimeout(function(){
+    var bankTab = document.getElementById('tab-bank');
+    if(bankTab) bankObs.observe(bankTab, { attributes: true, attributeFilter: ['class'] });
+    // همچنین تب‌های دیگر را watch می‌کنیم
+    document.querySelectorAll('.tab-content').forEach(function(t){
+      bankObs.observe(t, { attributes: true, attributeFilter: ['class'] });
+    });
+  }, 1200);
+})();</script>
 <script id="ai-upgrade-js">(function(){
 /* ══════════════════════════════════════════════
    CATS AI UPGRADE v3.0
