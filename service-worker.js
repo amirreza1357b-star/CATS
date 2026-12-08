@@ -6,7 +6,7 @@
    - PDF/صوت/ویدیو ذخیره نمی‌شوند (طبق تصمیم شما).
    - درخواست‌های دیگر دامنه (سرور احراز هویت، فونت‌ها، CDN) هرگز دخالت نمی‌شوند.
    بعد از هر آپدیت بزرگ فقط VERSION را عوض کن. */
-const VERSION = "2026-12-06-a";
+const VERSION = "2026-12-06-b";
 const CACHE_VERSION = "catts-" + VERSION;
 const APP_SHELL = ["./", "./index.html", "./manifest.json", "./bank-loader.js", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png"];
 const NO_CACHE = /\.(pdf|mp3|m4a|ogg|wav|mp4|webm|zip)(\?|$)/i;
@@ -81,8 +81,8 @@ self.addEventListener("fetch", (event) => {
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_VERSION);
     try {
-      const netReq = fetch(req, { cache: "no-cache" });
-      const res = isNav ? await withTimeout(netReq, NET_TIMEOUT_MS) : await netReq;
+      /* صفحه‌ی اصلی همیشه از شبکه‌ی تازه گرفته می‌شود؛ نسخه‌ی قدیمی فقط وقتی اینترنت واقعاً نیست نشان داده می‌شود */
+      const res = await fetch(req, { cache: isNav ? "no-store" : "no-cache" });
       if (res && res.status === 200 && !NO_CACHE.test(url.pathname)) {
         cache.put(cacheKey, res.clone()).then(() => trim(cache)).catch(() => {});
       }
