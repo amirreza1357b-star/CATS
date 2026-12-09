@@ -8,9 +8,9 @@
    - PDF/صوت/ویدیو ذخیره نمی‌شوند.
    - درخواست‌های دیگر دامنه (سرور احراز هویت، فونت‌ها، CDN) دخالت نمی‌شوند.
    بعد از هر تغییر در فایل‌های برنامه، VERSION را عوض کن تا کش قدیمی پاک شود. */
-const VERSION = "2026-12-09-a";
+const VERSION = "2026-12-09-b";
 const CACHE_VERSION = "catts-" + VERSION;
-const APP_SHELL = ["./", "./index.html", "./manifest.json", "./bank-loader.js", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png"];
+const APP_SHELL = ["./", "./index.html", "./manifest.json", "./bank-loader.js", "./icon-192%20(1).png", "./icon-512%20(1).png", "./icon-maskable-512%20(1).png"];
 const NO_CACHE = /\.(pdf|mp3|m4a|ogg|wav|mp4|webm|zip)(\?|$)/i;
 const MAX_ENTRIES = 600;
 const NET_TIMEOUT_MS = 4000;
