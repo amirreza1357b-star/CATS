@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
+<meta name="google-site-verification" content="_PVnJTYD_wL45rQFtCX3W0HYxPNDFcRDusTcFwXjW-Q" />
 <script id="dev-detect">(function(){var d=document.documentElement,ls=null;try{ls=JSON.parse(localStorage.getItem("catts_device")||"null")||{}}catch(e){ls={}}var ua=navigator.userAgent||"",coarse=false;try{coarse=matchMedia("(pointer:coarse)").matches}catch(e){}var touch=(navigator.maxTouchPoints||0)>0,w=innerWidth,cores=navigator.hardwareConcurrency||4,mem=navigator.deviceMemory||4,cn=navigator.connection||{};var phone=/Android.+Mobile|iPhone|iPod|Windows Phone|Mobile Safari/i.test(ua)||w<=700;var tablet=!phone&&(/iPad|Tablet|Android(?!.*Mobile)/i.test(ua)||navigator.platform==="MacIntel"&&(navigator.maxTouchPoints||0)>1||coarse&&w<=1100||w<=1e3);var type=phone?"phone":tablet?"tablet":"desktop";var reduced=false;try{reduced=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}var weak=cores<=2||mem<=2||!!cn.saveData||/(^|-)2g$/.test(cn.effectiveType||"")||reduced;var strongPhone=cores>=8&&mem>=6;var auto=false;try{auto=localStorage.getItem("catts_perf_auto")==="lite"}catch(e){}var mode=ls.perf||"auto",lite=mode==="lite"||mode==="min"||mode==="auto"&&(weak||auto||phone&&!strongPhone||tablet&&cores<=4);d.classList.add("dev-"+type);if(touch||coarse)d.classList.add("is-touch");if(lite)d.classList.add("perf-lite");if(mode==="min")d.classList.add("perf-min");if(mode==="balanced")d.classList.add("perf-balanced");if(mode==="ultra")d.classList.add("perf-ultra");try{var pal=localStorage.getItem("catts_palette");if(pal)d.setAttribute("data-palette",pal)}catch(e){}window.__DEV={autoLite:!!(weak||auto||phone&&!strongPhone||tablet&&cores<=4),type,lite,mode,cores,mem,touch}})();</script>
 <style id="pg-boot">html{background:#0a0713}html:not(.pg-ready) body{opacity:0}</style>
 <script>function hasCachedSession(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^sb-.+-auth-token$/.test(k)&&localStorage.getItem(k))return true}}catch(e){}return false}window.hasCachedSession=hasCachedSession;setTimeout(function(){document.documentElement.classList.add("pg-ready")},4e3);function __loadEmb(src,ok,fail){var s=document.createElement("script");s.src=src;s.async=true;s.onload=function(){ok&&ok()};s.onerror=function(){fail&&fail()};document.head.appendChild(s)}</script>
@@ -2679,5 +2680,12 @@ body.light-mode .daily-ring-card small{color:#5b4c8a!important}
   };
 })();
 </script>
+                         <style id="cats-remove-fake-login-image">
+html body #app-auth-gate::after {
+    display: none !important;
+    content: none !important;
+    background-image: none !important;
+}
+</style>
 </body>
 </html>
