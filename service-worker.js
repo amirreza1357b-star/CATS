@@ -1,17 +1,19 @@
 /* service-worker.js — CATS
-   «اول شبکه، بعد حافظه» (مثل نسخه‌ی شما)، با این بهبودها:
-   - صفحه‌ی آفلاین طراحی‌شده‌ی CATS وقتی نه شبکه و نه نسخه‌ی ذخیره‌شده هست.
-   - اگر شبکه کند باشد، بعد از ۴ ثانیه نسخه‌ی ذخیره‌شده نشان داده می‌شود (صفحه گیر نمی‌کند).
-   - سقف تعداد فایل‌های کش (تصاویر و JSON درسی) تا حافظه پر نشود؛ قدیمی‌ترها حذف می‌شوند.
-   - PDF/صوت/ویدیو ذخیره نمی‌شوند (طبق تصمیم شما).
-   - درخواست‌های دیگر دامنه (سرور احراز هویت، فونت‌ها، CDN) هرگز دخالت نمی‌شوند.
-   بعد از هر آپدیت بزرگ فقط VERSION را عوض کن. */
-const VERSION = "2026-12-06-b";
+   «اول شبکه، بعد حافظه» با زمان‌بندی واقعی:
+   - اگر شبکه تا NET_TIMEOUT_MS جواب نده، نسخه‌ی ذخیره‌شده نشان داده می‌شود؛
+     درخواست شبکه ادامه می‌یابد و کش را به‌روز می‌کند.
+   - اگر کش خالی باشد، منتظر شبکه می‌ماند.
+   - صفحه‌ی آفلاین طراحی‌شده وقتی نه شبکه و نه کش هست.
+   - سقف تعداد فایل‌های کش برای تصاویر و JSON.
+   - PDF/صوت/ویدیو ذخیره نمی‌شوند.
+   - درخواست‌های دیگر دامنه (سرور احراز هویت، فونت‌ها، CDN) دخالت نمی‌شوند.
+   بعد از هر تغییر در فایل‌های برنامه، VERSION را عوض کن تا کش قدیمی پاک شود. */
+const VERSION = "2026-12-09-a";
 const CACHE_VERSION = "catts-" + VERSION;
 const APP_SHELL = ["./", "./index.html", "./manifest.json", "./bank-loader.js", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png"];
 const NO_CACHE = /\.(pdf|mp3|m4a|ogg|wav|mp4|webm|zip)(\?|$)/i;
-const MAX_ENTRIES = 600;          /* سقف فایل‌های کش برای تصاویر و JSON */
-const NET_TIMEOUT_MS = 4000;      /* بعد از این مدت، نسخه‌ی ذخیره‌شده نشان داده می‌شود */
+const MAX_ENTRIES = 600;
+const NET_TIMEOUT_MS = 4000;
 
 const OFFLINE_HTML = `<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#7c3aed"><title>اینترنت قطع است · CATS</title>
@@ -73,28 +75,34 @@ self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return;     /* سرور و CDN دخالت نمی‌شوند */
+  if (url.origin !== self.location.origin) return;
 
   const isNav = req.mode === "navigate";
-  const cacheKey = new Request(url.origin + url.pathname);  /* بدون ?v=timestamp */
+  const cacheKey = new Request(url.origin + url.pathname);
 
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_VERSION);
-    try {
-      /* صفحه‌ی اصلی همیشه از شبکه‌ی تازه گرفته می‌شود؛ نسخه‌ی قدیمی فقط وقتی اینترنت واقعاً نیست نشان داده می‌شود */
-      const res = await fetch(req, { cache: isNav ? "no-store" : "no-cache" });
+
+    const netPromise = fetch(req, { cache: isNav ? "no-store" : "no-cache" }).then((res) => {
       if (res && res.status === 200 && !NO_CACHE.test(url.pathname)) {
         cache.put(cacheKey, res.clone()).then(() => trim(cache)).catch(() => {});
       }
       return res;
+    });
+
+    try {
+      return await withTimeout(netPromise, NET_TIMEOUT_MS);
     } catch (err) {
-      /* شبکه نیست یا خیلی کند است: نسخه‌ی ذخیره‌شده */
       const hit = (await cache.match(cacheKey)) ||
                   (await caches.match(req, { ignoreSearch: true })) ||
                   (isNav ? (await cache.match("./index.html")) || (await cache.match("./")) : null);
       if (hit) return hit;
-      if (isNav) return new Response(OFFLINE_HTML, { status: 200, headers: { "Content-Type": "text/html; charset=utf-8" } });
-      return new Response("آفلاین هستی و این فایل هنوز ذخیره نشده است.", { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" } });
+      try {
+        return await netPromise;
+      } catch (e) {
+        if (isNav) return new Response(OFFLINE_HTML, { status: 200, headers: { "Content-Type": "text/html; charset=utf-8" } });
+        return new Response("آفلاین هستی و این فایل هنوز ذخیره نشده است.", { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" } });
+      }
     }
   })());
 });
