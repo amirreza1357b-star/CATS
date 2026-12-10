@@ -3,7 +3,7 @@
 // is logged with console.warn and the existing local data stays untouched.
 
 export const DATA_BASE_URL =
-  'https://raw.githubusercontent.com/amirreza1357b-star/CATTS-2/main/question-bank/';
+  'https://raw.githubusercontent.com/amirreza1357b-star/CATS/main/question-bank/';
 
 const GRADE_FA = { 'grade-10': 'دهم', 'grade-11': 'یازدهم', 'grade-12': 'دوازدهم', 'konkur': 'کنکور' };
 const LESSON_FA = {
