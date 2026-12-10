@@ -75,6 +75,13 @@ html body.theme-sky #app-auth-gate-card,html body.light-mode #app-auth-gate-card
 <style id="gate-redesign-4">
 html body #app-auth-gate #app-auth-gate-title{background:none!important;background-image:none!important;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;text-shadow:0 0 24px rgba(167,139,250,.55)!important}
 </style>
+<style id="cats-remove-fake-login-image">
+html body #app-auth-gate::after {
+    display: none !important;
+    content: none !important;
+    background-image: none !important;
+}
+</style>
 </head>
 <body>
 <div id="app-auth-gate" data-mode="signin"><div id="app-auth-gate-card"><div class="login-anim-stage" aria-hidden="true">
